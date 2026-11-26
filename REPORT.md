@@ -174,6 +174,8 @@ Trình duyệt
   bài; đòi hỏi bundler/JSX.
 - **Đánh đổi chấp nhận:** tự escape HTML (`esc()` trong mỗi remote và shell); giao diện phức tạp hơn
   sẽ tốn công hơn so với có framework.
+- **Ở đâu, bằng chứng:** `teams/catalog/src/remote.js`, `teams/cart/src/remote.js`; cả 11 ca chạy trên
+  các remote này mà không cần thư viện nào lúc chạy (`dependencies` rỗng).
 
 ### 4.5 Contract: `mount`/`unmount`, `ctx` đóng băng, version `major.minor`, viết thành kiểu TypeScript
 
@@ -265,6 +267,8 @@ Trình duyệt
   (mã lỗi, mã lượt, nút Thử lại). Phần tử cũ bị tách khỏi trang, nên remote có ghi muộn vào đó cũng
   không hiện ra; phần DOM vẽ dở biến mất (R6).
 - **Không chọn** trang lỗi chung: header, đăng nhập và remote còn lại không phụ thuộc remote đang lỗi.
+- **Đánh đổi chấp nhận:** fallback chỉ có mã lỗi và nút Thử lại, không có nội dung dự phòng (ví dụ danh
+  sách sản phẩm cũ từ cache); người dùng phải tự bấm Thử lại.
 - **Bằng chứng:** F3 (phần tử gốc chỉ còn 1 phần tử con là fallback), F1, F4, F5.
 
 ### 4.13 Báo lỗi phía trình duyệt về `/__log/client`, kèm mã lượt
@@ -273,6 +277,9 @@ Trình duyệt
   rev, bản shell); mã lượt cũng hiện trên fallback để người dùng đọc cho đội vận hành.
 - **Không chọn** chỉ ghi console: đội vận hành không thấy. **Không chọn** Sentry hay ELK: ngoài phạm vi
   lab; endpoint JSON này là thứ sẽ được chuyển tiếp sang hệ thống log thật.
+- **Đánh đổi chấp nhận:** gửi một lần, không thử lại (`fetch` + `keepalive`), nên lỗi mạng làm mất bản
+  ghi; endpoint chỉ nghe loopback như mọi route thực hành, nên chưa nhận lỗi từ máy khác. Triển khai thật
+  cần endpoint công khai có giới hạn tần suất (§7.8).
 - **Bằng chứng:** F1 (đúng 1 bản ghi, cùng mã lượt với fallback), F2 (`LATE_IGNORED`), F3, E2.
 
 ### 4.14 Cổng kiểm tra chạy lúc deploy: G1–G6 cho remote, S1–S4 cho shell
@@ -285,6 +292,8 @@ Trình duyệt
   trước `import()` vì manifest có thể bị sửa tay (F4).
 - **Đánh đổi chấp nhận:** cổng chỉ thấy lỗi đọc được từ thông tin build: catalog 1.5.0 (F3) và
   cart 1.5.0 (F7) đều qua cổng.
+- **Ở đâu, bằng chứng:** `lib/gate.js`; F4 (G2), F5 (G4), F6 (G6), E1 (G2, S2); unit test 2, 5–8, 12,
+  14, 15.
 
 ### 4.15 Artifact store bất biến theo version, có digest
 
@@ -293,6 +302,8 @@ Trình duyệt
   Cache `public, max-age=31536000, immutable`.
 - **Không chọn** ghi đè "latest": tab đang mở và CDN có thể giữ hai nội dung khác nhau cùng một URL;
   rollback không có gì để trỏ về.
+- **Đánh đổi chấp nhận:** store chỉ lớn lên, chưa tự dọn bản cũ (thực tế cần chính sách giữ N bản gần
+  nhất); sửa một byte cũng phải tăng version.
 - **Bằng chứng:** unit test 16; G1 so cả digest lúc publish (§9.1).
 
 ### 4.16 Manifest: một tệp JSON, ghi nguyên tử, có khóa
@@ -314,6 +325,8 @@ Trình duyệt
   và thư viện của **mọi** remote trong manifest, và bảng route mới vẫn giao đúng route.
 - **Không chọn** để shell là tệp tĩnh ghi đè: không trả lời được câu hỏi 8 (shell bỏ major 1 khi
   catalog còn dùng); không rollback shell được; tab đang mở có thể nhận nửa cũ nửa mới.
+- **Đánh đổi chấp nhận:** đội platform không sửa thẳng shell được nữa; S2 có thể chặn shell mới cho tới
+  khi mọi remote đã chuyển major. `index.html` vẫn là một tệp `no-cache` để luôn trỏ đúng bản shell.
 - **Bằng chứng:** E1 (§7.5).
 
 ### 4.18 Rollback = deploy bản trước, qua cùng cổng
@@ -322,6 +335,8 @@ Trình duyệt
   deploy hoặc sửa tay), bỏ qua các lần rollback để rollback hai lần không nhảy qua lại. Không build
   lại; bản lỗi vẫn ở lại store để điều tra.
 - **Không chọn** khôi phục bản sao manifest cũ: sẽ lùi luôn thay đổi của đội khác đã deploy sau đó.
+- **Đánh đổi chấp nhận:** mỗi lần chỉ lùi một bước theo log; muốn về một bản cụ thể thì
+  `deploy <thành phần> <version>` (cũng qua cổng). Tab đang mở vẫn chạy bản cũ tới khi tải lại (F8).
 - **Bằng chứng:** F8, E1 (rollback cart bị G2 chặn khi shell đã bỏ major 1), unit test 11–13.
 
 ### 4.19 `deploy-log.jsonl` ghi mọi kết quả
@@ -330,6 +345,8 @@ Trình duyệt
   `ok`, `rejected` (kèm cổng nào chặn), `noop`, `unchecked`, và revision manifest.
 - **Không chọn** chỉ ghi lần thành công: đề yêu cầu "log có dòng từ chối" (F4); không có thì không biết
   ai đã thử deploy gì. **Không chọn** CSDL: append-only JSONL đủ và đọc được bằng mắt.
+- **Đánh đổi chấp nhận:** log là tệp cục bộ, không ghi người thực hiện, không xoay vòng. Thực tế ghi vào
+  lịch sử của pipeline CI, nơi biết ai chạy (§7.8).
 - **Bằng chứng:** [F4/deploy-log.jsonl](evidence/F4/deploy-log.jsonl), [F8/deploy-log.jsonl](evidence/F8/deploy-log.jsonl).
 
 ### 4.20 Máy chủ: Node.js 22 `http` thuần, một tiến trình
@@ -342,6 +359,9 @@ Trình duyệt
   chọn** tách nhiều service + nginx: đúng hơn với thực tế nhưng không thêm gì cho các ca của đề.
 - **Đánh đổi chấp nhận:** tự viết phân tuyến và đọc body; API của ba đội chung một tiến trình (thực tế
   mỗi đội một service).
+- **Ở đâu, bằng chứng:** `server/server.js`; request log có `startMs`/`endMs` dùng cho F2
+  ([F2/timeline.json](evidence/F2/timeline.json)); header cache (`no-cache` cho trang, `immutable` cho
+  artifact) kiểm trên bản giải nén sạch ([SUBMISSION.md](SUBMISSION.md) §4).
 
 ### 4.21 Build: script tự viết, cờ build, tái lập được
 
@@ -350,6 +370,8 @@ Trình duyệt
 - **Không chọn** Vite/webpack/Rollup: remote không cần bundle (ES module thuần), và bundler làm khó thấy
   "đóng gói nhầm thư viện" — mà F5 cần dựng đúng lỗi đó (cờ `bundleShared`).
 - **Đánh đổi chấp nhận:** không minify, không tách chunk.
+- **Ở đâu, bằng chứng:** `lib/build.js`; unit test 16 (build lại cùng version ra đúng byte cũ nên publish
+  lại là no-op), unit test 17 (sha256 và `bundledPackages` trong meta khớp tệp).
 
 ### 4.22 Kiểm thử: `node:test` + puppeteer-core điều khiển trình duyệt có sẵn
 
@@ -368,6 +390,8 @@ Trình duyệt
   ngoài, Docker chỉ thêm một lớp mà không thêm tính tái lập. Lab e2e còn cần trình duyệt trên máy chủ thật.
 - **Đánh đổi chấp nhận:** người chấm cần Node 22 trên máy. Triển khai thật ánh xạ sang CDN + object
   storage + CI ở §7.8.
+- **Bằng chứng:** giải nén gói ZIP vào thư mục trống và chạy đúng các lệnh của README trên Node 22:
+  23/23 test, 11/11 ca ([SUBMISSION.md](SUBMISSION.md) §4).
 
 ## 5. Bảng tóm tắt lựa chọn
 
