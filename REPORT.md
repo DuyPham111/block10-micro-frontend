@@ -549,6 +549,7 @@ test trượt đều được sửa bằng mã, không sửa test cho qua (xem �
 | 9.6 | Thêm `?retry=` vào URL khi thử lại là không cần | Đo trong trình duyệt (F1) | Bỏ; giữ URL sạch để cache có tác dụng |
 | 9.7 | Edge trên Windows tự khởi chạy lại thành tiến trình khác, `puppeteer.launch` báo trình duyệt chết | Lab không chạy được | Lab tự spawn Edge với `--remote-debugging-port=0`, đọc `DevToolsActivePort`, rồi `connect` |
 | 9.8 | Tab bị tab khác cùng hồ sơ che không nhận sự kiện chuột trong Edge headless (F1 treo) | Lab treo | `bringToFront()` trước mỗi lần bấm |
+| 9.9 | **`npm run setup` gọi lệnh không tồn tại** (`mf.js reset`): trên máy nhóm không lộ ra vì `.state/` đã có sẵn, và lab tự dựng state riêng | Giải nén gói ZIP vào thư mục sạch rồi chạy đúng các bước trong README ([SUBMISSION.md](SUBMISSION.md)) | Sửa script thành `mf.js setup`; kiểm lại toàn bộ trên bản giải nén mới |
 
 ## 10. Giới hạn và hướng phát triển
 

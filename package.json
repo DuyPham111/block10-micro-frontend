@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "setup": "node tools/mf.js reset",
+    "setup": "node tools/mf.js setup",
     "start": "node server/server.js",
     "mf": "node tools/mf.js",
     "fault": "node tools/fault.js",
