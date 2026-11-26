@@ -1,0 +1,22 @@
+/* cart — mọi selector nằm trong [data-remote="cart"] (cổng G6) */
+[data-remote="cart"] .crt-root {
+  display: block;
+  padding: 20px;
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-line);
+  border-radius: var(--ds-radius);
+}
+[data-remote="cart"] .crt-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+[data-remote="cart"] .crt-title { margin: 0; font-size: 1.5rem; }
+[data-remote="cart"] .crt-sub, [data-remote="cart"] .crt-owner { color: var(--ds-color-muted); font-size: 0.9rem; }
+[data-remote="cart"] .crt-owner { margin: 0 0 8px; }
+[data-remote="cart"] .crt-empty { color: var(--ds-color-muted); }
+[data-remote="cart"] .crt-link { color: var(--ds-color-primary); }
+[data-remote="cart"] .crt-table { width: 100%; border-collapse: collapse; }
+[data-remote="cart"] .crt-table th, [data-remote="cart"] .crt-table td { padding: 10px 8px; border-bottom: 1px solid var(--ds-color-line); text-align: left; }
+[data-remote="cart"] .crt-table th { color: var(--ds-color-muted); font-weight: 600; font-size: 0.85rem; }
+[data-remote="cart"] .crt-table .crt-num { text-align: right; font-variant-numeric: tabular-nums; }
+[data-remote="cart"] .crt-actions { display: flex; gap: 6px; justify-content: flex-end; }
+[data-remote="cart"] .crt-total { display: flex; justify-content: flex-end; gap: 16px; padding: 14px 8px 0; font-size: 1.1rem; }
+[data-remote="cart"] .crt-total b { color: var(--ds-color-primary); font-variant-numeric: tabular-nums; }
+[data-remote="cart"] .crt-foot { margin: 14px 0 0; color: var(--ds-color-muted); font-size: 0.85rem; }

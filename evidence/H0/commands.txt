@@ -1,0 +1,1 @@
+# POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)

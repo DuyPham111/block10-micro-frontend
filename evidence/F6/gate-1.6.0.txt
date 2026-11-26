@@ -1,0 +1,8 @@
+Cổng deploy catalog 1.4.0 → 1.6.0
+  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (d8144779b21c…)
+  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1
+  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0
+  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []
+  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog
+  ✗ G6 CSS của remote nằm trong [data-remote="catalog"] — dòng 55: ":root"; dòng 58: ".btn"; dòng 62: ".ct-promo"
+✗ E_GATE: cổng từ chối deploy catalog 1.4.0 → 1.6.0 (G6); manifest giữ nguyên rev 1

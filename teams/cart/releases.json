@@ -1,0 +1,30 @@
+{
+  "team": "cart",
+  "defaults": {
+    "contract": "1.0",
+    "routes": ["/cart"],
+    "requires": { "@shop/ds": "^3.0.0" },
+    "css": ["remote.css"]
+  },
+  "versions": {
+    "1.3.0": { "by": "starter", "note": "Bản chuẩn." },
+    "1.4.0": {
+      "by": "starter",
+      "note": "Bundler đóng gói bản sao @shop/ds (không đánh dấu external); bản sao gọi define(\"ds-button\") không kiểm tra trước (ca F5).",
+      "flags": { "bundleShared": true }
+    },
+    "1.4.1": { "by": "nhóm", "note": "Sửa 1.4.0: @shop/ds là external, dùng bản shell cung cấp (ca F5)." },
+    "1.5.0": {
+      "by": "starter",
+      "note": "unmount không hủy đăng ký listener \"cart:changed\"; window.__cartDebug.handlerCalls tăng nhiều lần (ca F7).",
+      "flags": { "leakListener": true }
+    },
+    "1.5.1": { "by": "nhóm", "note": "Sửa 1.5.0: unmount hủy đăng ký listener (ca F7)." },
+    "2.0.0": {
+      "by": "starter",
+      "note": "contractMajor 2: dùng ctx.router.push thay ctx.navigate (ca F4).",
+      "contract": "2.0",
+      "flags": { "contractV2": true }
+    }
+  }
+}

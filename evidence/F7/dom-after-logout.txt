@@ -1,0 +1,20 @@
+ShopLite
+Sản phẩm
+Giỏ hàng
+Đăng nhập u1
+Đăng nhập u2
+Giỏ hàng
+0
+Giỏ hàng
+đội cart
+
+Đăng nhập (góc trên bên phải) để xem giỏ hàng.
+
+Bảng shell
+shell 2.3.0 · bản 7173a6334692
+@shop/ds 3.2.0
+manifest rev 3: catalog 1.4.0 · cart 1.5.1
+listener cart:changed: 2
+0 bản ghi /__log/client
+Route	Remote	Trạng thái	Mã lượt	ms	Mã lỗi
+/cart	cart@1.5.1	đang chạy	L17	2	

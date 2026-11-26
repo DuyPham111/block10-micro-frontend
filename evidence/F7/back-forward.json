@@ -1,0 +1,30 @@
+[
+  {
+    "step": "back",
+    "expected": "/products",
+    "url": "/products",
+    "remote": "catalog",
+    "ok": true
+  },
+  {
+    "step": "back",
+    "expected": "/cart",
+    "url": "/cart",
+    "remote": "cart",
+    "ok": true
+  },
+  {
+    "step": "forward",
+    "expected": "/products",
+    "url": "/products",
+    "remote": "catalog",
+    "ok": true
+  },
+  {
+    "step": "forward",
+    "expected": "/cart",
+    "url": "/cart",
+    "remote": "cart",
+    "ok": true
+  }
+]

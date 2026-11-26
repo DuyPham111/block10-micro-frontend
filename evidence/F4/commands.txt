@@ -1,0 +1,18 @@
+# POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)
+
+> npm run mf -- deploy cart 2.0.0
+Cổng deploy cart 1.3.0 → 2.0.0
+  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (b18a5eb7154d…)
+  ✗ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 2, shell 2.3.0 hỗ trợ major 1
+  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0
+  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []
+  ✓ G5 Route của remote khớp bảng sở hữu route — [/cart] thuộc cart
+  ✓ G6 CSS của remote nằm trong [data-remote="cart"] — 15 rule, tất cả trong phạm vi
+✗ E_GATE: cổng từ chối deploy cart 1.3.0 → 2.0.0 (G2); manifest giữ nguyên rev 1
+(exit 2)
+
+> npm run mf -- edit-manifest cart 2.0.0
+! SỬA MANIFEST BẰNG TAY (không qua cổng): cart 1.3.0 → 2.0.0 · manifest rev 2
+(exit 0)
+
+# Ghi manifest thủ công (không qua cổng) để kiểm tra lớp phòng thủ thứ hai: loader.

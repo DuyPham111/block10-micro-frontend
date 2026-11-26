@@ -1,0 +1,16 @@
+[
+  {
+    "receivedMs": 705,
+    "at": "2026-11-26T15:35:40.362Z",
+    "shell": "7173a6334692",
+    "manifestRev": 2,
+    "type": "remote-error",
+    "code": "INVALID_MODULE",
+    "remote": "catalog",
+    "version": "1.4.0-r5",
+    "attemptId": "L3",
+    "route": "/products",
+    "stage": "import",
+    "message": "module catalog 1.4.0-r5 sai hình dạng (contract=1.0, mount: undefined)"
+  }
+]

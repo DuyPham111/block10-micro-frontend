@@ -1,0 +1,34 @@
+# POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)
+
+> npm run mf -- deploy catalog 1.6.0
+Cổng deploy catalog 1.4.0 → 1.6.0
+  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (d8144779b21c…)
+  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1
+  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0
+  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []
+  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog
+  ✗ G6 CSS của remote nằm trong [data-remote="catalog"] — dòng 55: ":root"; dòng 58: ".btn"; dòng 62: ".ct-promo"
+✗ E_GATE: cổng từ chối deploy catalog 1.4.0 → 1.6.0 (G6); manifest giữ nguyên rev 1
+(exit 2)
+
+> npm run mf -- edit-manifest catalog 1.6.0
+! SỬA MANIFEST BẰNG TAY (không qua cổng): catalog 1.4.0 → 1.6.0 · manifest rev 2
+(exit 0)
+
+# Ghi manifest thủ công catalog 1.6.0 để đo hậu quả.
+
+> npm run mf -- release catalog 1.6.1
+✓ build catalog@1.6.1  (Sửa 1.6.0: CSS trong [data-remote="catalog"], gỡ <style> khi unmount (ca F6).)
+✓ publish catalog@1.6.1 → .lab-state/artifacts/catalog/1.6.1 (digest 78a2fca251e3…)
+(exit 0)
+
+> npm run mf -- deploy catalog 1.6.1
+Cổng deploy catalog 1.6.0 → 1.6.1
+  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (78a2fca251e3…)
+  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1
+  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0
+  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []
+  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog
+  ✓ G6 CSS của remote nằm trong [data-remote="catalog"] — 23 rule, tất cả trong phạm vi
+✓ deploy catalog 1.6.0 → 1.6.1 · manifest rev 3
+(exit 0)

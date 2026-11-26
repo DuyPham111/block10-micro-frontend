@@ -1,0 +1,43 @@
+{
+  "clickAt": 0,
+  "timeoutFallback": {
+    "measuredByTestMs": 3058,
+    "slot": {
+      "attemptId": "L3",
+      "remote": "catalog",
+      "version": "1.4.0",
+      "route": "/products",
+      "status": "fallback",
+      "code": "TIMEOUT",
+      "message": "quá 3000 ms khi tải catalog 1.4.0",
+      "ms": 3008,
+      "retry": false
+    }
+  },
+  "cartMountedAtMs": 4066,
+  "domCheckedAtMs": 10094,
+  "lateIgnored": {
+    "receivedMs": 10650,
+    "at": "2026-11-26T15:35:25.130Z",
+    "shell": "7173a6334692",
+    "manifestRev": 1,
+    "type": "remote-late",
+    "code": "LATE_IGNORED",
+    "remote": "catalog",
+    "version": "1.4.0",
+    "attemptId": "L3",
+    "route": "/products",
+    "currentRoute": "/cart",
+    "stage": "import",
+    "message": "kết quả import của lượt L3 về muộn, không gắn vào trang"
+  },
+  "catalogEntryRequest": {
+    "id": 72,
+    "method": "GET",
+    "path": "/artifacts/catalog/1.4.0/remote.js",
+    "status": 200,
+    "startMs": 636,
+    "endMs": 10644,
+    "fault": "delay 10000 ms"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "1.5.0": {
+    "mounts": 5,
+    "listeners": 6,
+    "before": 0,
+    "after": 5,
+    "delta": 5
+  },
+  "1.5.1": {
+    "mounts": 5,
+    "listeners": 2,
+    "before": 0,
+    "after": 1,
+    "delta": 1
+  }
+}

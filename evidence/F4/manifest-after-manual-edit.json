@@ -1,0 +1,39 @@
+{
+  "revision": 2,
+  "updatedAt": "2026-11-26T15:35:26.179Z",
+  "shell": {
+    "version": "2.3.0",
+    "base": "/artifacts/shell/2.3.0/",
+    "supportedContractMajors": [
+      1
+    ],
+    "build": "7173a6334692",
+    "digest": "7173a63346927d15507642413a8c3a8737043f1ed033ddf250c0f2a81f0845a5"
+  },
+  "remotes": {
+    "catalog": {
+      "version": "1.4.0",
+      "entry": "/artifacts/catalog/1.4.0/remote.js",
+      "contractMajor": 1,
+      "requires": {
+        "@shop/ds": "^3.0.0"
+      },
+      "routes": [
+        "/products"
+      ],
+      "sha256": "74046538bda7bc90b4223cfa365f57a3cc2b70b91dbda9175048058bc971b72f"
+    },
+    "cart": {
+      "version": "2.0.0",
+      "entry": "/artifacts/cart/2.0.0/remote.js",
+      "contractMajor": 2,
+      "requires": {
+        "@shop/ds": "^3.0.0"
+      },
+      "routes": [
+        "/cart"
+      ],
+      "sha256": "8bb70063fed7923233b8f0ea2c589f969de9181914afe4ed989792e72abace9d"
+    }
+  }
+}

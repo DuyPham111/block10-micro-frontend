@@ -1,0 +1,655 @@
+{
+  "H0": {
+    "id": "H0",
+    "title": "Luồng bình thường",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Đăng nhập u1, mở /products?category=tea&page=2",
+        "expected": "catalog 1.4.0 đang chạy, “Trà · trang 2/2”",
+        "observed": "catalog@1.4.0: mounted, user u1, “Trà · trang 2/2”",
+        "ok": true
+      },
+      {
+        "what": "Thêm T-01 rồi sang /cart",
+        "expected": "badge 1; giỏ có T-01",
+        "observed": "URL /cart, badge 1, giỏ [T-01], cart@1.3.0: mounted",
+        "ok": true
+      },
+      {
+        "what": "Back: URL và bộ lọc giữ nguyên",
+        "expected": "URL /products?category=tea&page=2, catalog hiện “Trà · trang 2/2” có T-01",
+        "observed": "URL /products?category=tea&page=2, “Trà · trang 2/2”, thẻ T-01: có",
+        "ok": true
+      },
+      {
+        "what": "Không lỗi console",
+        "expected": "0 lỗi",
+        "observed": "0 lỗi",
+        "ok": true
+      },
+      {
+        "what": "Mỗi entry một request (request log)",
+        "expected": "catalog 1, cart 1, @shop/ds 1 — kể cả sau khi Back gắn lại catalog",
+        "observed": "{\"catalog\":1,\"cart\":1,\"ds\":1}",
+        "ok": true
+      }
+    ],
+    "durationMs": 1369,
+    "ranAt": "2026-11-26T15:35:13.395Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "request-log.json",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "cart.png",
+      "back.png"
+    ]
+  },
+  "F1": {
+    "id": "F1",
+    "title": "Entry của catalog trả 404",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Fallback LOAD_FAILED trong 3000 ms cộng sai số",
+        "expected": "fallback LOAD_FAILED, ≤ 3500 ms",
+        "observed": "catalog@1.4.0: fallback / LOAD_FAILED, 11 ms",
+        "ok": true
+      },
+      {
+        "what": "Một bản ghi /__log/client",
+        "expected": "1 bản ghi LOAD_FAILED, cùng mã lượt với fallback",
+        "observed": "LOAD_FAILED L3",
+        "ok": true
+      },
+      {
+        "what": "Header, badge, /cart dùng được trong lúc catalog lỗi",
+        "expected": "header hiện u1 và badge; /cart: cart 1.3.0 đang chạy",
+        "observed": "user u1, badge 0; tab /cart: cart@1.3.0: mounted",
+        "ok": true
+      },
+      {
+        "what": "Tắt fault, bấm Thử lại: catalog hiển thị",
+        "expected": "catalog 1.4.0 đang chạy, mã lượt mới",
+        "observed": "catalog@1.4.0: mounted, mã lượt L4",
+        "ok": true
+      },
+      {
+        "what": "Trình duyệt có gửi request mới khi thử lại không",
+        "expected": "ghi lại từ request log (cùng URL, không thêm query)",
+        "observed": "2 request tới cùng URL: 404 → 200 ⇒ CÓ gửi request mới",
+        "ok": true
+      },
+      {
+        "what": "R1: bấm Thử lại thì đọc lại manifest (no-store)",
+        "expected": "/manifest.json tăng thêm 1 request",
+        "observed": "2 → 3",
+        "ok": true
+      }
+    ],
+    "durationMs": 1071,
+    "ranAt": "2026-11-26T15:35:14.474Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "client-log.json",
+      "request-log-retry.json",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "fallback.png"
+    ]
+  },
+  "F2": {
+    "id": "F2",
+    "title": "catalog trễ 10 giây, sang /cart ở giây 4",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Giây 3: TIMEOUT",
+        "expected": "fallback TIMEOUT ở ~3000 ms",
+        "observed": "catalog@1.4.0: fallback / TIMEOUT ở 3008 ms (đo từ test: 3058 ms)",
+        "ok": true
+      },
+      {
+        "what": "Giây 4: cart hiển thị",
+        "expected": "cart 1.3.0 đang chạy ngay sau khi bấm",
+        "observed": "cart@1.3.0: mounted lúc 4066 ms",
+        "ok": true
+      },
+      {
+        "what": "Sau giây 10: không có nội dung catalog, cart vẫn hiển thị",
+        "expected": "0 [data-remote=\"catalog\"], 0 .ct-root, cart vẫn đang chạy",
+        "observed": "lúc 10094 ms: [data-remote=catalog]=0, .ct-root=0, cart: có, cart@1.3.0: mounted",
+        "ok": true
+      },
+      {
+        "what": "Có bản ghi LATE_IGNORED",
+        "expected": "LATE_IGNORED cho catalog, route cũ /products, route hiện tại /cart",
+        "observed": "LATE_IGNORED catalog@1.4.0 lượt L3, route /products → đang ở /cart, nhận lúc 10650 ms",
+        "ok": true
+      },
+      {
+        "what": "Request log có response lúc 10 giây",
+        "expected": "response của entry catalog kết thúc sau ≥ 10000 ms",
+        "observed": "bắt đầu 636 ms, xong 10644 ms (10008 ms), delay 10000 ms",
+        "ok": true
+      }
+    ],
+    "durationMs": 10795,
+    "ranAt": "2026-11-26T15:35:25.276Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "timeline.json",
+      "request-log.json",
+      "client-log.json",
+      "dom-after-10s.html",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "timeout.png",
+      "after-10s.png"
+    ]
+  },
+  "F3": {
+    "id": "F3",
+    "title": "catalog 1.5.0 phát sinh lỗi trong mount",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Cổng không thấy lỗi lúc chạy: catalog 1.5.0 qua G1–G6",
+        "expected": "exit 0",
+        "observed": "exit 0: ✓ deploy catalog 1.4.0 → 1.5.0 · manifest rev 2",
+        "ok": true
+      },
+      {
+        "what": "Fallback MOUNT_ERROR",
+        "expected": "fallback MOUNT_ERROR, lý do từ mount()",
+        "observed": "catalog@1.5.0: fallback / MOUNT_ERROR — Cannot read properties of undefined (reading 'pageSize')",
+        "ok": true
+      },
+      {
+        "what": "Phần tử gốc của catalog chỉ chứa fallback",
+        "expected": "1 phần tử con là fallback; không còn phần DOM vẽ dở",
+        "observed": "1 phần tử con (fallback); phần vẽ dở: không",
+        "ok": true
+      },
+      {
+        "what": "/__log/client",
+        "expected": "1 bản ghi MOUNT_ERROR",
+        "observed": "MOUNT_ERROR catalog@1.5.0: Cannot read properties of undefined (reading 'pageSize')",
+        "ok": true
+      },
+      {
+        "what": "Phần còn lại dùng được",
+        "expected": "header hiện u1; sang /cart được",
+        "observed": "user u1, cart@1.3.0: mounted",
+        "ok": true
+      }
+    ],
+    "durationMs": 711,
+    "ranAt": "2026-11-26T15:35:25.992Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "root-innerHTML.html",
+      "client-log.json",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "mount-error.png"
+    ]
+  },
+  "F4": {
+    "id": "F4",
+    "title": "cart 2.0.0 cần contract major 2",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Cổng từ chối G2",
+        "expected": "exit 2, G2 ✗",
+        "observed": "exit 2 · ✗ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 2, shell 2.3.0 hỗ trợ major 1",
+        "ok": true
+      },
+      {
+        "what": "Manifest không đổi",
+        "expected": "rev 1, cart 1.3.0",
+        "observed": "rev 1, cart 1.3.0",
+        "ok": true
+      },
+      {
+        "what": "deploy-log có dòng từ chối",
+        "expected": "result=rejected, failed=[G2]",
+        "observed": "{\"action\":\"deploy\",\"to\":\"2.0.0\",\"result\":\"rejected\",\"failed\":[\"G2\"]}",
+        "ok": true
+      },
+      {
+        "what": "Ghi manifest thủ công: fallback INCOMPATIBLE",
+        "expected": "fallback INCOMPATIBLE",
+        "observed": "cart@2.0.0: fallback / INCOMPATIBLE — cart 2.0.0 cần contract major 2; shell 2.3.0 hỗ trợ major 1",
+        "ok": true
+      },
+      {
+        "what": "Không có request đến entry 2.0.0 (R2: kiểm trước import)",
+        "expected": "0 request /artifacts/cart/2.0.0/remote.js",
+        "observed": "0 request",
+        "ok": true
+      },
+      {
+        "what": "Catalog dùng được",
+        "expected": "catalog 1.4.0 đang chạy",
+        "observed": "catalog@1.4.0: mounted",
+        "ok": true
+      }
+    ],
+    "durationMs": 865,
+    "ranAt": "2026-11-26T15:35:26.862Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "manifest-before.json",
+      "manifest-after-rejected.json",
+      "manifest-after-manual-edit.json",
+      "deploy-log.jsonl",
+      "request-log.json",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "incompatible.png"
+    ]
+  },
+  "F5": {
+    "id": "F5",
+    "title": "cart 1.4.0 đóng gói bản ds riêng",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Cổng từ chối G4",
+        "expected": "exit 2, G4 ✗; bundledPackages chứa @shop/ds",
+        "observed": "exit 2 · bundledPackages [\"@shop/ds\"] · ✗ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: [@shop/ds]; vendor/ds.js chứa @shop/ds 3.2.0",
+        "ok": true
+      },
+      {
+        "what": "Fallback trong vùng cart",
+        "expected": "fallback nằm trong [data-remote=\"cart\"]",
+        "observed": "cart@1.4.0: fallback / LOAD_FAILED; trong vùng cart: có",
+        "ok": true
+      },
+      {
+        "what": "Console có NotSupportedError",
+        "expected": "dòng console chứa NotSupportedError",
+        "observed": "error: [shell] LOAD_FAILED cart@1.4.0: NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name \"ds-button\" has already been used with this r",
+        "ok": true
+      },
+      {
+        "what": "ds-button trên header vẫn bấm được",
+        "expected": "bấm “Đăng xuất” (ds-button) → đã đăng xuất",
+        "observed": "user sau khi bấm: không ai",
+        "ok": true
+      },
+      {
+        "what": "Bản 1.4.1 (nhóm build, ds external) qua cổng",
+        "expected": "release exit 0, deploy exit 0, G4 ✓",
+        "observed": "release exit 0; deploy exit 0 · ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []",
+        "ok": true
+      },
+      {
+        "what": "Request log của bản sửa chỉ có một request đến tệp của ds",
+        "expected": "cart 1.4.1 đang chạy; đúng 1 request ds.js",
+        "observed": "cart@1.4.1: mounted; /shared/ds/3.2.0/ds.js",
+        "ok": true
+      }
+    ],
+    "durationMs": 1597,
+    "ranAt": "2026-11-26T15:35:28.464Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "bundledPackages.json",
+      "request-log-fixed.json",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "dup-ds.png"
+    ]
+  },
+  "F6": {
+    "id": "F6",
+    "title": "catalog 1.6.0 có CSS toàn cục",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Bản 1.6.0: G6 từ chối",
+        "expected": "exit 2, G6 ✗ nêu :root và .btn",
+        "observed": "exit 2 · ✗ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — dòng 55: \":root\"; dòng 58: \".btn\"; dòng 62: \".ct-promo\"",
+        "ok": true
+      },
+      {
+        "what": "Bản 1.6.0: đo nút giỏ hàng của shell ở ba thời điểm",
+        "expected": "ghi lại giá trị thay đổi khi vào /products",
+        "observed": "trước: 16px, rgb(118, 83, 67), --ds-color-primary #765343, <style> catalog: 0 | ở /products: 32px, rgb(204, 0, 0), --ds-color-primary #c00, <style> catalog: 1 | sau khi sang /cart: 32px, rgb(204, 0, 0), --ds-color-primary #c00, <style> catalog: 1",
+        "ok": true
+      },
+      {
+        "what": "Bản 1.6.1 (nhóm build) qua G6",
+        "expected": "release exit 0, deploy exit 0, G6 ✓",
+        "observed": "release exit 0; deploy exit 0 · ✓ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — 23 rule, tất cả trong phạm vi",
+        "ok": true
+      },
+      {
+        "what": "Bản 1.6.1: ba lần đo giống nhau",
+        "expected": "trước = ở /products = sau",
+        "observed": "trước: 16px, rgb(118, 83, 67), --ds-color-primary #765343, <style> catalog: 0 | ở /products: 16px, rgb(118, 83, 67), --ds-color-primary #765343, <style> catalog: 1 | sau: 16px, rgb(118, 83, 67), --ds-color-primary #765343, <style> catalog: 0",
+        "ok": true
+      },
+      {
+        "what": "Bản 1.6.1: không còn <style> của catalog sau unmount",
+        "expected": "0 thẻ style[data-remote-style=\"catalog\"] ở /cart",
+        "observed": "ở /products: 1, sau khi sang /cart: 0",
+        "ok": true
+      }
+    ],
+    "durationMs": 1815,
+    "ranAt": "2026-11-26T15:35:30.284Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "computed-style.json",
+      "gate-1.6.0.txt",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "1.6.0-products.png",
+      "1.6.1-products.png"
+    ]
+  },
+  "F7": {
+    "id": "F7",
+    "title": "Listener không được hủy, back và forward, đăng xuất",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Cổng không thấy listener bị rò: cart 1.5.0 qua G1–G6",
+        "expected": "exit 0",
+        "observed": "exit 0: ✓ deploy cart 1.3.0 → 1.5.0 · manifest rev 2",
+        "ok": true
+      },
+      {
+        "what": "Bản 1.5.0: 5 vòng /products ↔ /cart rồi thêm một sản phẩm",
+        "expected": "ghi lại handlerCalls tăng lớn hơn 1",
+        "observed": "5 lần mount cart, 6 listener cart:changed (kể cả của shell), handlerCalls tăng 5",
+        "ok": true
+      },
+      {
+        "what": "Bản 1.5.1: handlerCalls tăng đúng 1",
+        "expected": "deploy exit 0; tăng đúng 1",
+        "observed": "deploy exit 0; 5 lần mount, 2 listener, handlerCalls tăng 1",
+        "ok": true
+      },
+      {
+        "what": "Back, forward đúng URL và nội dung",
+        "expected": "back → /products (catalog), back → /cart (cart), forward → /products, forward → /cart",
+        "observed": "back: /products catalog | back: /cart cart | forward: /products catalog | forward: /cart cart",
+        "ok": true
+      },
+      {
+        "what": "Đăng xuất ở /cart: không còn sản phẩm của u1 trong DOM",
+        "expected": "0 dòng giỏ; không còn T-06 trong trang",
+        "observed": "0 dòng giỏ; còn: []; badge 0",
+        "ok": true
+      },
+      {
+        "what": "u2 nhìn thấy giỏ của u2",
+        "expected": "Giỏ của u2: C-02; không có T-06",
+        "observed": "Giỏ của u2: [C-02]",
+        "ok": true
+      }
+    ],
+    "durationMs": 4111,
+    "ranAt": "2026-11-26T15:35:34.400Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "handler-calls.json",
+      "back-forward.json",
+      "dom-after-logout.txt",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "u2.png"
+    ]
+  },
+  "F8": {
+    "id": "F8",
+    "title": "Deploy catalog 1.7.0, rồi rollback",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Deploy rồi rollback chỉ bằng manifest",
+        "expected": "deploy exit 0 (1.4.0 → 1.7.0); rollback exit 0 (1.7.0 → 1.4.0)",
+        "observed": "✓ deploy catalog 1.4.0 → 1.7.0 · manifest rev 2 | ✓ rollback catalog 1.7.0 → 1.4.0 · manifest rev 3",
+        "ok": true
+      },
+      {
+        "what": "Hash shell giống nhau ở cả ba tab",
+        "expected": "7173a6334692 ở A, B, C",
+        "observed": "A 7173a6334692, B 7173a6334692, C 7173a6334692",
+        "ok": true
+      },
+      {
+        "what": "cart vẫn 1.3.0",
+        "expected": "cart 1.3.0 ở A, B, C",
+        "observed": "A 1.3.0, B 1.3.0, C 1.3.0",
+        "ok": true
+      },
+      {
+        "what": "Tab B (mở sau deploy) hiển thị 1.7.0",
+        "expected": "catalog 1.7.0, chân vùng ghi “catalog 1.7.0”",
+        "observed": "shell 7173a6334692, catalog 1.7.0 (“catalog 1.7.0”), cart 1.3.0",
+        "ok": true
+      },
+      {
+        "what": "Tab C (mở sau rollback) hiển thị 1.4.0",
+        "expected": "catalog 1.4.0, không có dòng version",
+        "observed": "shell 7173a6334692, catalog 1.4.0, cart 1.3.0",
+        "ok": true
+      },
+      {
+        "what": "Tab A (mở trước deploy): ghi lại bản trước và sau khi tải lại",
+        "expected": "ghi lại",
+        "observed": "mở đầu: 1.4.0; sau deploy, chuyển trang không tải lại: 1.4.0; sau rollback, trước khi tải lại: 1.4.0; sau khi tải lại: 1.4.0",
+        "ok": true
+      },
+      {
+        "what": "Tab đã mở giữ bản đã tải tới khi tải lại",
+        "expected": "tab B sau rollback (chưa tải lại) vẫn 1.7.0",
+        "observed": "shell 7173a6334692, catalog 1.7.0 (“catalog 1.7.0”), cart 1.3.0",
+        "ok": true
+      },
+      {
+        "what": "Deploy log có hai dòng thành công",
+        "expected": "2 dòng: deploy 1.4.0 → 1.7.0, rollback 1.7.0 → 1.4.0",
+        "observed": "deploy 1.4.0 → 1.7.0 (rev 2) | rollback 1.7.0 → 1.4.0 (rev 3)",
+        "ok": true
+      }
+    ],
+    "durationMs": 1881,
+    "ranAt": "2026-11-26T15:35:36.288Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "tabs.json",
+      "deploy-log.jsonl",
+      "manifest-after.json",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "tab-B.png",
+      "tab-C.png"
+    ]
+  },
+  "E1": {
+    "id": "E1",
+    "title": "Mở rộng: đổi contract major — shell deploy trước, expand → migrate → contract",
+    "pass": true,
+    "checks": [
+      {
+        "what": "Remote major 2 lên trước shell thì bị chặn",
+        "expected": "exit 2, G2 ✗ (shell 2.3.0 chỉ hỗ trợ major 1)",
+        "observed": "exit 2 · ✗ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 2, shell 2.3.0 hỗ trợ major 1",
+        "ok": true
+      },
+      {
+        "what": "Shell bỏ major 1 khi catalog, cart còn dùng thì bị chặn (câu hỏi 8)",
+        "expected": "exit 2, S2 ✗ nêu catalog 1.4.0 và cart 1.3.0",
+        "observed": "exit 2 · ✗ S2 Shell mới hỗ trợ contract major của mọi remote trong manifest — catalog 1.4.0 cần major 1; cart 1.3.0 cần major 1 — shell 2.6.0 chỉ hỗ trợ major 2",
+        "ok": true
+      },
+      {
+        "what": "EXPAND: shell 2.5.0 (major 1 và 2) deploy trước; remote cũ vẫn chạy",
+        "expected": "exit 0; tab mới chạy shell 2.5.0, mã bản build khác, catalog 1.4.0 vẫn chạy",
+        "observed": "exit 0; shell 2.5.0 bản 8c804f3f2c61 (trước 7173a6334692), catalog@1.4.0: mounted",
+        "ok": true
+      },
+      {
+        "what": "Sau đó cart 2.0.0 qua cổng và chạy với ctx.router.push",
+        "expected": "deploy exit 0; cart 2.0.0 đang chạy; bấm link trong cart → shell đổi sang /products",
+        "observed": "exit 0; cart@2.0.0: mounted; sau khi bấm: /products, catalog@1.4.0: mounted",
+        "ok": true
+      },
+      {
+        "what": "Vẫn chưa bỏ được major 1 khi catalog còn dùng",
+        "expected": "exit 2, S2 ✗ chỉ còn catalog 1.4.0",
+        "observed": "exit 2 · ✗ S2 Shell mới hỗ trợ contract major của mọi remote trong manifest — catalog 1.4.0 cần major 1 — shell 2.6.0 chỉ hỗ trợ major 2",
+        "ok": true
+      },
+      {
+        "what": "MIGRATE rồi CONTRACT: catalog 2.0.0, rồi shell 2.6.0 chỉ còn major 2",
+        "expected": "cả hai exit 0; tab mới chạy shell 2.6.0, catalog 2.0.0; lọc theo loại vẫn đổi URL qua router.push",
+        "observed": "exit 0, 0; shell 2.6.0 (major 2), catalog@2.0.0: mounted; sau khi lọc: /products?category=tea&page=1",
+        "ok": true
+      },
+      {
+        "what": "Rollback cart về 1.3.0 bị chặn khi shell đã bỏ major 1",
+        "expected": "exit 2, G2 ✗",
+        "observed": "exit 2 · ✗ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.6.0 hỗ trợ major 2",
+        "ok": true
+      },
+      {
+        "what": "Muốn lui: rollback shell trước (2.6.0 → 2.5.0), rồi mới rollback cart",
+        "expected": "cả hai exit 0",
+        "observed": "✓ rollback shell 2.6.0 → 2.5.0 · manifest rev 6 | ✓ rollback cart 2.0.0 → 1.3.0 · manifest rev 7",
+        "ok": true
+      },
+      {
+        "what": "Tab A mở từ đầu (shell 2.3.0, chưa tải lại) vẫn chạy bản đã tải",
+        "expected": "shell 2.3.0, mã bản build không đổi; vẫn chuyển trang được",
+        "observed": "shell 2.3.0 bản 7173a6334692; /cart: cart@1.3.0: mounted",
+        "ok": true
+      }
+    ],
+    "durationMs": 3362,
+    "ranAt": "2026-11-26T15:35:39.655Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "deploy-log.jsonl",
+      "manifest-before.json",
+      "manifest-after.json",
+      "shell-builds.json",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": [
+      "shell-2.6.0.png"
+    ]
+  },
+  "E2": {
+    "id": "E2",
+    "title": "Mở rộng: R5 module sai hình dạng, R7 chờ unmount xong mới mount",
+    "pass": true,
+    "checks": [
+      {
+        "what": "R5: module tải được nhưng không có mount() → INVALID_MODULE",
+        "expected": "deploy exit 0 (cổng không đọc export); fallback INVALID_MODULE",
+        "observed": "exit 0; catalog@1.4.0-r5: fallback / INVALID_MODULE — module catalog 1.4.0-r5 sai hình dạng (contract=1.0, mount: undefined)",
+        "ok": true
+      },
+      {
+        "what": "R5: có bản ghi /__log/client",
+        "expected": "1 bản ghi INVALID_MODULE",
+        "observed": "INVALID_MODULE catalog@1.4.0-r5",
+        "ok": true
+      },
+      {
+        "what": "R7: unmount bất đồng bộ của catalog (600 ms) xong rồi cart mới bắt đầu mount",
+        "expected": "unmount kéo dài ≥ 550 ms; mount:start của cart ≥ unmount:end của catalog",
+        "observed": "deploy exit 0; unmount 379 → 991 (612 ms); cart mount:start 1001",
+        "ok": true
+      },
+      {
+        "what": "R7: cart vẫn hiển thị đúng",
+        "expected": "cart 1.3.0 đang chạy",
+        "observed": "cart@1.3.0: mounted",
+        "ok": true
+      }
+    ],
+    "durationMs": 2273,
+    "ranAt": "2026-11-26T15:35:41.932Z",
+    "environment": {
+      "node": "v22.16.0",
+      "os": "Windows_NT 10.0.26300",
+      "browser": "Edg/158.0.4370.45"
+    },
+    "files": [
+      "lifecycle.json",
+      "client-log.json",
+      "commands.txt",
+      "console.txt"
+    ],
+    "screenshots": []
+  }
+}

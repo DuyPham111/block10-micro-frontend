@@ -1,0 +1,90 @@
+{
+  "id": "F6",
+  "title": "catalog 1.6.0 có CSS toàn cục",
+  "pass": true,
+  "durationMs": 1815,
+  "ranAt": "2026-11-26T15:35:30.284Z",
+  "environment": {
+    "node": "v22.16.0",
+    "os": "Windows_NT 10.0.26300",
+    "browser": "Edg/158.0.4370.45"
+  },
+  "checks": [
+    {
+      "what": "Bản 1.6.0: G6 từ chối",
+      "expected": "exit 2, G6 ✗ nêu :root và .btn",
+      "observed": "exit 2 · ✗ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — dòng 55: \":root\"; dòng 58: \".btn\"; dòng 62: \".ct-promo\"",
+      "ok": true
+    },
+    {
+      "what": "Bản 1.6.0: đo nút giỏ hàng của shell ở ba thời điểm",
+      "expected": "ghi lại giá trị thay đổi khi vào /products",
+      "observed": "trước: 16px, rgb(118, 83, 67), --ds-color-primary #765343, <style> catalog: 0 | ở /products: 32px, rgb(204, 0, 0), --ds-color-primary #c00, <style> catalog: 1 | sau khi sang /cart: 32px, rgb(204, 0, 0), --ds-color-primary #c00, <style> catalog: 1",
+      "ok": true
+    },
+    {
+      "what": "Bản 1.6.1 (nhóm build) qua G6",
+      "expected": "release exit 0, deploy exit 0, G6 ✓",
+      "observed": "release exit 0; deploy exit 0 · ✓ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — 23 rule, tất cả trong phạm vi",
+      "ok": true
+    },
+    {
+      "what": "Bản 1.6.1: ba lần đo giống nhau",
+      "expected": "trước = ở /products = sau",
+      "observed": "trước: 16px, rgb(118, 83, 67), --ds-color-primary #765343, <style> catalog: 0 | ở /products: 16px, rgb(118, 83, 67), --ds-color-primary #765343, <style> catalog: 1 | sau: 16px, rgb(118, 83, 67), --ds-color-primary #765343, <style> catalog: 0",
+      "ok": true
+    },
+    {
+      "what": "Bản 1.6.1: không còn <style> của catalog sau unmount",
+      "expected": "0 thẻ style[data-remote-style=\"catalog\"] ở /cart",
+      "observed": "ở /products: 1, sau khi sang /cart: 0",
+      "ok": true
+    }
+  ],
+  "steps": [
+    {
+      "kind": "note",
+      "text": "POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- deploy catalog 1.6.0",
+      "exit": 2,
+      "out": "Cổng deploy catalog 1.4.0 → 1.6.0\n  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (d8144779b21c…)\n  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1\n  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0\n  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []\n  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog\n  ✗ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — dòng 55: \":root\"; dòng 58: \".btn\"; dòng 62: \".ct-promo\"\n✗ E_GATE: cổng từ chối deploy catalog 1.4.0 → 1.6.0 (G6); manifest giữ nguyên rev 1"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- edit-manifest catalog 1.6.0",
+      "exit": 0,
+      "out": "! SỬA MANIFEST BẰNG TAY (không qua cổng): catalog 1.4.0 → 1.6.0 · manifest rev 2"
+    },
+    {
+      "kind": "note",
+      "text": "Ghi manifest thủ công catalog 1.6.0 để đo hậu quả."
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- release catalog 1.6.1",
+      "exit": 0,
+      "out": "✓ build catalog@1.6.1  (Sửa 1.6.0: CSS trong [data-remote=\"catalog\"], gỡ <style> khi unmount (ca F6).)\n✓ publish catalog@1.6.1 → .lab-state/artifacts/catalog/1.6.1 (digest 78a2fca251e3…)"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- deploy catalog 1.6.1",
+      "exit": 0,
+      "out": "Cổng deploy catalog 1.6.0 → 1.6.1\n  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (78a2fca251e3…)\n  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1\n  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0\n  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []\n  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog\n  ✓ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — 23 rule, tất cả trong phạm vi\n✓ deploy catalog 1.6.0 → 1.6.1 · manifest rev 3"
+    }
+  ],
+  "data": {},
+  "screenshots": [
+    "1.6.0-products.png",
+    "1.6.1-products.png"
+  ],
+  "files": [
+    "computed-style.json",
+    "gate-1.6.0.txt",
+    "commands.txt",
+    "console.txt"
+  ],
+  "error": null
+}

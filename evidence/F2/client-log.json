@@ -1,0 +1,31 @@
+[
+  {
+    "receivedMs": 3646,
+    "at": "2026-11-26T15:35:18.125Z",
+    "shell": "7173a6334692",
+    "manifestRev": 1,
+    "type": "remote-error",
+    "code": "TIMEOUT",
+    "remote": "catalog",
+    "version": "1.4.0",
+    "attemptId": "L3",
+    "route": "/products",
+    "stage": "import",
+    "message": "quá 3000 ms khi tải catalog 1.4.0"
+  },
+  {
+    "receivedMs": 10650,
+    "at": "2026-11-26T15:35:25.130Z",
+    "shell": "7173a6334692",
+    "manifestRev": 1,
+    "type": "remote-late",
+    "code": "LATE_IGNORED",
+    "remote": "catalog",
+    "version": "1.4.0",
+    "attemptId": "L3",
+    "route": "/products",
+    "currentRoute": "/cart",
+    "stage": "import",
+    "message": "kết quả import của lượt L3 về muộn, không gắn vào trang"
+  }
+]

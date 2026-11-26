@@ -1,0 +1,67 @@
+{
+  "id": "F3",
+  "title": "catalog 1.5.0 phát sinh lỗi trong mount",
+  "pass": true,
+  "durationMs": 711,
+  "ranAt": "2026-11-26T15:35:25.992Z",
+  "environment": {
+    "node": "v22.16.0",
+    "os": "Windows_NT 10.0.26300",
+    "browser": "Edg/158.0.4370.45"
+  },
+  "checks": [
+    {
+      "what": "Cổng không thấy lỗi lúc chạy: catalog 1.5.0 qua G1–G6",
+      "expected": "exit 0",
+      "observed": "exit 0: ✓ deploy catalog 1.4.0 → 1.5.0 · manifest rev 2",
+      "ok": true
+    },
+    {
+      "what": "Fallback MOUNT_ERROR",
+      "expected": "fallback MOUNT_ERROR, lý do từ mount()",
+      "observed": "catalog@1.5.0: fallback / MOUNT_ERROR — Cannot read properties of undefined (reading 'pageSize')",
+      "ok": true
+    },
+    {
+      "what": "Phần tử gốc của catalog chỉ chứa fallback",
+      "expected": "1 phần tử con là fallback; không còn phần DOM vẽ dở",
+      "observed": "1 phần tử con (fallback); phần vẽ dở: không",
+      "ok": true
+    },
+    {
+      "what": "/__log/client",
+      "expected": "1 bản ghi MOUNT_ERROR",
+      "observed": "MOUNT_ERROR catalog@1.5.0: Cannot read properties of undefined (reading 'pageSize')",
+      "ok": true
+    },
+    {
+      "what": "Phần còn lại dùng được",
+      "expected": "header hiện u1; sang /cart được",
+      "observed": "user u1, cart@1.3.0: mounted",
+      "ok": true
+    }
+  ],
+  "steps": [
+    {
+      "kind": "note",
+      "text": "POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- deploy catalog 1.5.0",
+      "exit": 0,
+      "out": "Cổng deploy catalog 1.4.0 → 1.5.0\n  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (f8eb5e71f7a8…)\n  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1\n  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0\n  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []\n  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog\n  ✓ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — 20 rule, tất cả trong phạm vi\n✓ deploy catalog 1.4.0 → 1.5.0 · manifest rev 2"
+    }
+  ],
+  "data": {},
+  "screenshots": [
+    "mount-error.png"
+  ],
+  "files": [
+    "root-innerHTML.html",
+    "client-log.json",
+    "commands.txt",
+    "console.txt"
+  ],
+  "error": null
+}

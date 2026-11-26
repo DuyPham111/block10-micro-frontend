@@ -1,0 +1,2 @@
+[tab 1] error: [shell] MOUNT_ERROR catalog@1.5.0: TypeError: Cannot read properties of undefined (reading 'pageSize') TypeError: Cannot read properties of undefined (reading 'pageSize')
+[tab 1] warn: [shell] MOUNT_ERROR catalog@1.5.0 L3 — Cannot read properties of undefined (reading 'pageSize')

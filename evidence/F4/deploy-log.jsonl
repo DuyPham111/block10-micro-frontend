@@ -1,0 +1,5 @@
+{"at":"2026-11-26T15:35:26.003Z","action":"init","remote":"shell","from":null,"to":"2.3.0","result":"ok","revision":1}
+{"at":"2026-11-26T15:35:26.003Z","action":"init","remote":"catalog","from":null,"to":"1.4.0","result":"ok","revision":1}
+{"at":"2026-11-26T15:35:26.003Z","action":"init","remote":"cart","from":null,"to":"1.3.0","result":"ok","revision":1}
+{"at":"2026-11-26T15:35:26.081Z","action":"deploy","remote":"cart","from":"1.3.0","to":"2.0.0","result":"rejected","failed":["G2"],"reason":"G2: remote cần major 2, shell 2.3.0 hỗ trợ major 1","revision":1}
+{"at":"2026-11-26T15:35:26.179Z","action":"manual-edit","remote":"cart","from":"1.3.0","to":"2.0.0","result":"unchecked","revision":2}

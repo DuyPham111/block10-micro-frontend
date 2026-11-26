@@ -1,0 +1,56 @@
+{
+  "A": {
+    "open": {
+      "shell": "2.3.0",
+      "build": "7173a6334692",
+      "catalog": "1.4.0",
+      "cart": "1.3.0",
+      "label": null
+    },
+    "afterDeployNoReload": {
+      "shell": "2.3.0",
+      "build": "7173a6334692",
+      "catalog": "1.4.0",
+      "cart": "1.3.0",
+      "label": null
+    },
+    "afterRollbackBeforeReload": {
+      "shell": "2.3.0",
+      "build": "7173a6334692",
+      "catalog": "1.4.0",
+      "cart": "1.3.0",
+      "label": null
+    },
+    "afterReload": {
+      "shell": "2.3.0",
+      "build": "7173a6334692",
+      "catalog": "1.4.0",
+      "cart": "1.3.0",
+      "label": null
+    }
+  },
+  "B": {
+    "open": {
+      "shell": "2.3.0",
+      "build": "7173a6334692",
+      "catalog": "1.7.0",
+      "cart": "1.3.0",
+      "label": "catalog 1.7.0"
+    },
+    "afterRollbackNoReload": {
+      "shell": "2.3.0",
+      "build": "7173a6334692",
+      "catalog": "1.7.0",
+      "cart": "1.3.0",
+      "label": "catalog 1.7.0"
+    }
+  },
+  "C": {
+    "shell": "2.3.0",
+    "build": "7173a6334692",
+    "catalog": "1.4.0",
+    "cart": "1.3.0",
+    "label": null
+  },
+  "shellBuildFromServer": "7173a6334692"
+}

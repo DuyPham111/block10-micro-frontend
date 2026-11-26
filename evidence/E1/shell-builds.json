@@ -1,0 +1,24 @@
+{
+  "tab A (2.3.0, không tải lại)": {
+    "version": "2.3.0",
+    "build": "7173a6334692",
+    "majors": [
+      1
+    ]
+  },
+  "tab B (sau deploy 2.5.0)": {
+    "version": "2.5.0",
+    "build": "8c804f3f2c61",
+    "majors": [
+      1,
+      2
+    ]
+  },
+  "tab D (sau deploy 2.6.0)": {
+    "version": "2.6.0",
+    "build": "b0a1d430c375",
+    "majors": [
+      2
+    ]
+  }
+}

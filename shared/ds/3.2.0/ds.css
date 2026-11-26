@@ -1,0 +1,34 @@
+/*! @shop/ds 3.2.0 — token và style nền. Đội platform sở hữu; remote chỉ dùng biến --ds-*. */
+:root {
+  --ds-color-primary: #765343;
+  --ds-color-on-primary: #fffaf5;
+  --ds-color-accent: #c98a3c;
+  --ds-color-ink: #2b2420;
+  --ds-color-muted: #6f655d;
+  --ds-color-bg: #f7f3ee;
+  --ds-color-surface: #ffffff;
+  --ds-color-line: #e4dbd1;
+  --ds-color-warn: #8a5a00;
+  --ds-color-warn-bg: #fff4dd;
+  --ds-color-warn-line: #ecd4a2;
+  --ds-color-ok: #2f6b3a;
+  --ds-color-ok-bg: #e5f1e6;
+  --ds-color-danger: #a8321f;
+  --ds-color-danger-bg: #fbe9e5;
+  --ds-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ds-radius: 12px;
+  --ds-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 6px 20px rgb(0 0 0 / 0.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--ds-font);
+  color: var(--ds-color-ink);
+  background: var(--ds-color-bg);
+  line-height: 1.5;
+}
+
+.ds-toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 100; }
+.ds-toast { padding: 10px 14px; border-radius: 10px; background: var(--ds-color-ink); color: #fff; box-shadow: var(--ds-shadow); font-size: 0.9rem; }

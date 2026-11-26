@@ -1,0 +1,4 @@
+[tab 1] error: [shell] LOAD_FAILED cart@1.4.0: NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "ds-button" has already been used with this registry NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "ds-button" has already been used with this registry
+[tab 1] warn: [shell] LOAD_FAILED cart@1.4.0 L3 — Failed to execute 'define' on 'CustomElementRegistry': the name "ds-button" has already been used with this registry
+[tab 1] error: [shell] LOAD_FAILED cart@1.4.0: NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "ds-button" has already been used with this registry NotSupportedError: Failed to execute 'define' on 'CustomElementRegistry': the name "ds-button" has already been used with this registry
+[tab 1] warn: [shell] LOAD_FAILED cart@1.4.0 L4 — Failed to execute 'define' on 'CustomElementRegistry': the name "ds-button" has already been used with this registry

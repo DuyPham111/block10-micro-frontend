@@ -1,0 +1,26 @@
+{
+  "name": "block10-micro-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web Nâng Cao, Block 10: ShopLite ghép micro frontend lúc chạy (ES module + import map + manifest), contract shell–remote, ranh giới lỗi, deploy và rollback độc lập.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node tools/mf.js reset",
+    "start": "node server/server.js",
+    "mf": "node tools/mf.js",
+    "fault": "node tools/fault.js",
+    "status": "node tools/mf.js status",
+    "test": "node --test \"tests/*.test.js\"",
+    "lab": "node tools/lab.js",
+    "cases": "node tools/lab.js run",
+    "evidence": "node tools/evidence.js",
+    "report": "node tools/build-report.js",
+    "checksums": "node tools/checksums.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.0.0"
+  }
+}

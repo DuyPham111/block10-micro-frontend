@@ -1,0 +1,21 @@
+{
+  "pageSize": 4,
+  "categories": [
+    { "id": "tea", "name": "Trà" },
+    { "id": "coffee", "name": "Cà phê" },
+    { "id": "tools", "name": "Dụng cụ" }
+  ],
+  "products": [
+    { "sku": "T-06", "category": "tea", "name": "Trà ô long Đài Loan", "priceVnd": 220000, "emoji": "🍵" },
+    { "sku": "T-05", "category": "tea", "name": "Trà sen Tây Hồ", "priceVnd": 350000, "emoji": "🪷" },
+    { "sku": "T-04", "category": "tea", "name": "Trà shan tuyết", "priceVnd": 180000, "emoji": "🍃" },
+    { "sku": "T-03", "category": "tea", "name": "Trà lài", "priceVnd": 95000, "emoji": "🌼" },
+    { "sku": "T-02", "category": "tea", "name": "Trà gạo rang", "priceVnd": 65000, "emoji": "🌾" },
+    { "sku": "T-01", "category": "tea", "name": "Trà xanh Thái Nguyên", "priceVnd": 120000, "emoji": "🫖" },
+    { "sku": "C-03", "category": "coffee", "name": "Cà phê Arabica Cầu Đất", "priceVnd": 210000, "emoji": "☕" },
+    { "sku": "C-02", "category": "coffee", "name": "Cà phê Robusta Buôn Ma Thuột", "priceVnd": 160000, "emoji": "🫘" },
+    { "sku": "C-01", "category": "coffee", "name": "Cà phê phin pha sẵn", "priceVnd": 89000, "emoji": "🥤" },
+    { "sku": "D-02", "category": "tools", "name": "Ấm tử sa 200ml", "priceVnd": 450000, "emoji": "🏺" },
+    { "sku": "D-01", "category": "tools", "name": "Phin nhôm", "priceVnd": 45000, "emoji": "⚙️" }
+  ]
+}

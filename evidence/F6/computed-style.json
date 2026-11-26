@@ -1,0 +1,42 @@
+{
+  "1.6.0 (sửa manifest tay)": {
+    "before": {
+      "fontSize": "16px",
+      "background": "rgb(118, 83, 67)",
+      "primary": "#765343",
+      "catalogStyles": 0
+    },
+    "on": {
+      "fontSize": "32px",
+      "background": "rgb(204, 0, 0)",
+      "primary": "#c00",
+      "catalogStyles": 1
+    },
+    "after": {
+      "fontSize": "32px",
+      "background": "rgb(204, 0, 0)",
+      "primary": "#c00",
+      "catalogStyles": 1
+    }
+  },
+  "1.6.1 (nhóm build)": {
+    "before": {
+      "fontSize": "16px",
+      "background": "rgb(118, 83, 67)",
+      "primary": "#765343",
+      "catalogStyles": 0
+    },
+    "on": {
+      "fontSize": "16px",
+      "background": "rgb(118, 83, 67)",
+      "primary": "#765343",
+      "catalogStyles": 1
+    },
+    "after": {
+      "fontSize": "16px",
+      "background": "rgb(118, 83, 67)",
+      "primary": "#765343",
+      "catalogStyles": 0
+    }
+  }
+}

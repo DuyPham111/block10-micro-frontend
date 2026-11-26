@@ -1,0 +1,2 @@
+[tab 1] warn: [shell] TIMEOUT catalog@1.4.0 L3 — quá 3000 ms khi tải catalog 1.4.0
+[tab 1] warn: [shell] LATE_IGNORED catalog@1.4.0 L3 — kết quả import của lượt L3 về muộn, không gắn vào trang

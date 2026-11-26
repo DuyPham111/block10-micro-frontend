@@ -1,0 +1,16 @@
+[
+  {
+    "receivedMs": 515,
+    "at": "2026-11-26T15:35:25.796Z",
+    "shell": "7173a6334692",
+    "manifestRev": 2,
+    "type": "remote-error",
+    "code": "MOUNT_ERROR",
+    "remote": "catalog",
+    "version": "1.5.0",
+    "attemptId": "L3",
+    "route": "/products",
+    "stage": "mount",
+    "message": "Cannot read properties of undefined (reading 'pageSize')"
+  }
+]

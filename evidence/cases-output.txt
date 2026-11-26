@@ -1,0 +1,17 @@
+# 2026-11-26T15:35:10.524Z · node tools/lab.js run · Node v22.16.0 · Windows_NT 10.0.26300
+
+ĐẠT  H0  5/5 kiểm    1369 ms  Luồng bình thường
+ĐẠT  F1  6/6 kiểm    1071 ms  Entry của catalog trả 404
+ĐẠT  F2  5/5 kiểm   10795 ms  catalog trễ 10 giây, sang /cart ở giây 4
+ĐẠT  F3  5/5 kiểm     711 ms  catalog 1.5.0 phát sinh lỗi trong mount
+ĐẠT  F4  6/6 kiểm     865 ms  cart 2.0.0 cần contract major 2
+ĐẠT  F5  6/6 kiểm    1597 ms  cart 1.4.0 đóng gói bản ds riêng
+ĐẠT  F6  5/5 kiểm    1815 ms  catalog 1.6.0 có CSS toàn cục
+ĐẠT  F7  6/6 kiểm    4111 ms  Listener không được hủy, back và forward, đăng xuất
+ĐẠT  F8  8/8 kiểm    1881 ms  Deploy catalog 1.7.0, rồi rollback
+ĐẠT  E1  9/9 kiểm    3362 ms  Mở rộng: đổi contract major — shell deploy trước, expand → migrate → contract
+ĐẠT  E2  4/4 kiểm    2273 ms  Mở rộng: R5 module sai hình dạng, R7 chờ unmount xong mới mount
+
+11/11 ca đạt · bằng chứng: evidence/SUMMARY.md · server log: .lab-state\server.log
+
+# exit 0

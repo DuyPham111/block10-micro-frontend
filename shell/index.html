@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopLite</title>
+  <!-- Server thay dòng dưới bằng: mã bản build của shell, import map, CSS design system,
+       platform.json, routes.json, events.json của BẢN SHELL ĐANG ĐƯỢC DEPLOY (manifest.shell). -->
+  <!--PLATFORM-->
+  <!-- %SHELL% = /artifacts/shell/<version>/ : tệp của shell cũng bất biến theo version, như remote. -->
+  <link rel="stylesheet" href="%SHELL%shell.css">
+  <script type="module" src="%SHELL%shell.js"></script>
+</head>
+<body>
+  <header class="sh-header">
+    <div class="sh-header-inner">
+      <a class="sh-logo" href="/" data-nav>Shop<span>Lite</span></a>
+      <nav class="sh-nav" aria-label="Điều hướng chính">
+        <a href="/products" data-nav data-testid="nav-products">Sản phẩm</a>
+        <a href="/cart" data-nav data-testid="nav-cart-link">Giỏ hàng</a>
+      </nav>
+      <div class="sh-spacer"></div>
+      <div class="sh-auth" id="sh-auth"></div>
+      <a class="btn sh-cart" href="/cart" data-nav data-testid="nav-cart">Giỏ hàng <ds-badge data-testid="badge">0</ds-badge></a>
+    </div>
+  </header>
+  <main class="sh-outlet" id="sh-outlet"></main>
+  <footer class="sh-footer"><div id="sh-panel"></div></footer>
+</body>
+</html>

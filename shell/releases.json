@@ -1,0 +1,29 @@
+{
+  "defaults": {
+    "contracts": ["1.0"],
+    "shared": {
+      "@shop/ds": {
+        "version": "3.2.0",
+        "url": "/shared/ds/3.2.0/ds.js",
+        "css": "/shared/ds/3.2.0/ds.css"
+      }
+    },
+    "timeouts": { "loadMs": 3000 }
+  },
+  "versions": {
+    "2.3.0": {
+      "by": "starter",
+      "note": "Shell của starter: contract 1.0 (major 1, ctx.navigate), @shop/ds 3.2.0."
+    },
+    "2.5.0": {
+      "by": "nhóm",
+      "contracts": ["1.0", "2.0"],
+      "note": "EXPAND: hỗ trợ cả major 1 (ctx.navigate) và major 2 (ctx.router.push). Deploy trước cart/catalog 2.0.0."
+    },
+    "2.6.0": {
+      "by": "nhóm",
+      "contracts": ["2.0"],
+      "note": "CONTRACT: bỏ major 1. Cổng chỉ cho deploy khi không remote nào trong manifest còn dùng major 1."
+    }
+  }
+}

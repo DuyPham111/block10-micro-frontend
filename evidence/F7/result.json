@@ -1,0 +1,86 @@
+{
+  "id": "F7",
+  "title": "Listener không được hủy, back và forward, đăng xuất",
+  "pass": true,
+  "durationMs": 4111,
+  "ranAt": "2026-11-26T15:35:34.400Z",
+  "environment": {
+    "node": "v22.16.0",
+    "os": "Windows_NT 10.0.26300",
+    "browser": "Edg/158.0.4370.45"
+  },
+  "checks": [
+    {
+      "what": "Cổng không thấy listener bị rò: cart 1.5.0 qua G1–G6",
+      "expected": "exit 0",
+      "observed": "exit 0: ✓ deploy cart 1.3.0 → 1.5.0 · manifest rev 2",
+      "ok": true
+    },
+    {
+      "what": "Bản 1.5.0: 5 vòng /products ↔ /cart rồi thêm một sản phẩm",
+      "expected": "ghi lại handlerCalls tăng lớn hơn 1",
+      "observed": "5 lần mount cart, 6 listener cart:changed (kể cả của shell), handlerCalls tăng 5",
+      "ok": true
+    },
+    {
+      "what": "Bản 1.5.1: handlerCalls tăng đúng 1",
+      "expected": "deploy exit 0; tăng đúng 1",
+      "observed": "deploy exit 0; 5 lần mount, 2 listener, handlerCalls tăng 1",
+      "ok": true
+    },
+    {
+      "what": "Back, forward đúng URL và nội dung",
+      "expected": "back → /products (catalog), back → /cart (cart), forward → /products, forward → /cart",
+      "observed": "back: /products catalog | back: /cart cart | forward: /products catalog | forward: /cart cart",
+      "ok": true
+    },
+    {
+      "what": "Đăng xuất ở /cart: không còn sản phẩm của u1 trong DOM",
+      "expected": "0 dòng giỏ; không còn T-06 trong trang",
+      "observed": "0 dòng giỏ; còn: []; badge 0",
+      "ok": true
+    },
+    {
+      "what": "u2 nhìn thấy giỏ của u2",
+      "expected": "Giỏ của u2: C-02; không có T-06",
+      "observed": "Giỏ của u2: [C-02]",
+      "ok": true
+    }
+  ],
+  "steps": [
+    {
+      "kind": "note",
+      "text": "POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- deploy cart 1.5.0",
+      "exit": 0,
+      "out": "Cổng deploy cart 1.3.0 → 1.5.0\n  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (537ba78d95de…)\n  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1\n  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0\n  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []\n  ✓ G5 Route của remote khớp bảng sở hữu route — [/cart] thuộc cart\n  ✓ G6 CSS của remote nằm trong [data-remote=\"cart\"] — 15 rule, tất cả trong phạm vi\n✓ deploy cart 1.3.0 → 1.5.0 · manifest rev 2"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- release cart 1.5.1",
+      "exit": 0,
+      "out": "✓ build cart@1.5.1  (Sửa 1.5.0: unmount hủy đăng ký listener (ca F7).)\n✓ publish cart@1.5.1 → .lab-state/artifacts/cart/1.5.1 (digest 410512a0e8de…)"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- deploy cart 1.5.1",
+      "exit": 0,
+      "out": "Cổng deploy cart 1.5.0 → 1.5.1\n  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (410512a0e8de…)\n  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1\n  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0\n  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []\n  ✓ G5 Route của remote khớp bảng sở hữu route — [/cart] thuộc cart\n  ✓ G6 CSS của remote nằm trong [data-remote=\"cart\"] — 15 rule, tất cả trong phạm vi\n✓ deploy cart 1.5.0 → 1.5.1 · manifest rev 3"
+    }
+  ],
+  "data": {},
+  "screenshots": [
+    "u2.png"
+  ],
+  "files": [
+    "handler-calls.json",
+    "back-forward.json",
+    "dom-after-logout.txt",
+    "commands.txt",
+    "console.txt"
+  ],
+  "error": null
+}

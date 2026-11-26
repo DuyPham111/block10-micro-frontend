@@ -1,0 +1,20 @@
+[
+  {
+    "id": 45,
+    "method": "GET",
+    "path": "/artifacts/catalog/1.4.0/remote.js",
+    "status": 404,
+    "startMs": 484,
+    "endMs": 484,
+    "fault": "status 404"
+  },
+  {
+    "id": 55,
+    "method": "GET",
+    "path": "/artifacts/catalog/1.4.0/remote.js",
+    "status": 200,
+    "startMs": 961,
+    "endMs": 963,
+    "fault": null
+  }
+]

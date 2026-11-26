@@ -1,0 +1,28 @@
+[
+  {
+    "t": 379,
+    "remote": "catalog",
+    "version": "1.4.0-r7",
+    "phase": "unmount:start"
+  },
+  {
+    "t": 991,
+    "remote": "catalog",
+    "version": "1.4.0-r7",
+    "phase": "unmount:end"
+  },
+  {
+    "t": 1001,
+    "remote": "cart",
+    "version": "1.3.0",
+    "phase": "mount:start",
+    "attemptId": "L4"
+  },
+  {
+    "t": 1007,
+    "remote": "cart",
+    "version": "1.3.0",
+    "phase": "mount:end",
+    "attemptId": "L4"
+  }
+]

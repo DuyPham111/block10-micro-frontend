@@ -1,0 +1,51 @@
+/* catalog — mọi selector nằm trong [data-remote="catalog"] (cổng G6) */
+[data-remote="catalog"] .ct-root { display: block; }
+[data-remote="catalog"] .ct-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+[data-remote="catalog"] .ct-title { margin: 0; font-size: 1.5rem; }
+[data-remote="catalog"] .ct-sub { color: var(--ds-color-muted); font-size: 0.9rem; }
+[data-remote="catalog"] .ct-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+[data-remote="catalog"] .ct-tab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-color-line);
+  color: var(--ds-color-ink);
+  text-decoration: none;
+  background: var(--ds-color-surface);
+}
+[data-remote="catalog"] .ct-tab[aria-current] { border-color: var(--ds-color-primary); color: var(--ds-color-primary); font-weight: 600; }
+[data-remote="catalog"] .ct-count { color: var(--ds-color-muted); font-size: 0.8rem; }
+[data-remote="catalog"] .ct-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+[data-remote="catalog"] .ct-card {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-line);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow);
+}
+[data-remote="catalog"] .ct-thumb { display: grid; place-items: center; aspect-ratio: 4 / 3; font-size: 2.6rem; border-radius: 8px; background: var(--ds-color-bg); }
+[data-remote="catalog"] .ct-sku { color: var(--ds-color-muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+[data-remote="catalog"] .ct-name { font-weight: 600; }
+[data-remote="catalog"] .ct-price { color: var(--ds-color-primary); font-weight: 700; }
+[data-remote="catalog"] .ct-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; background: var(--ds-color-warn-bg); color: var(--ds-color-warn); }
+[data-remote="catalog"] .ct-note[hidden] { display: none; }
+[data-remote="catalog"] .ct-pages { display: flex; gap: 6px; margin-top: 18px; }
+[data-remote="catalog"] .ct-page {
+  min-width: 2.2em;
+  padding: 4px 10px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--ds-color-line);
+  color: var(--ds-color-ink);
+  text-decoration: none;
+}
+[data-remote="catalog"] .ct-page[aria-current] { background: var(--ds-color-primary); border-color: var(--ds-color-primary); color: var(--ds-color-on-primary); }
+[data-remote="catalog"] .ct-foot { margin: 18px 0 0; color: var(--ds-color-muted); font-size: 0.85rem; }

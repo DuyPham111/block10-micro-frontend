@@ -1,0 +1,3 @@
+[tab 1] error: Failed to load resource: the server responded with a status of 404 (Not Found)
+[tab 1] error: [shell] LOAD_FAILED catalog@1.4.0: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4321/artifacts/catalog/1.4.0/remote.js TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4321/artifacts/catalog/1.4.0/remote.js
+[tab 1] warn: [shell] LOAD_FAILED catalog@1.4.0 L3 — Failed to fetch dynamically imported module: http://127.0.0.1:4321/artifacts/catalog/1.4.0/remote.js

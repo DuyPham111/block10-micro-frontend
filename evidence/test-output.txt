@@ -1,0 +1,152 @@
+# 2026-11-26T15:35:03.606Z · node --test tests\release.test.js tests\semver-css.test.js · Node v22.16.0 · Windows_NT 10.0.26300
+
+TAP version 13
+# Subtest: H0: manifest shell 2.3.0, catalog 1.4.0, cart 1.3.0; deploy-log có ba dòng khởi tạo
+ok 1 - H0: manifest shell 2.3.0, catalog 1.4.0, cart 1.3.0; deploy-log có ba dòng khởi tạo
+  ---
+  duration_ms: 221.8946
+  type: 'test'
+  ...
+# Subtest: Cổng: mỗi bản lỗi của starter bị đúng một điều kiện chặn
+ok 2 - Cổng: mỗi bản lỗi của starter bị đúng một điều kiện chặn
+  ---
+  duration_ms: 303.9179
+  type: 'test'
+  ...
+# Subtest: Cổng không thấy lỗi lúc chạy: catalog 1.5.0, cart 1.5.0, catalog 1.4.0-r5 qua G1–G6
+ok 3 - Cổng không thấy lỗi lúc chạy: catalog 1.5.0, cart 1.5.0, catalog 1.4.0-r5 qua G1–G6
+  ---
+  duration_ms: 294.3494
+  type: 'test'
+  ...
+# Subtest: Bản nhóm build (catalog 1.6.1, cart 1.4.1, cart 1.5.1) qua G1–G6
+ok 4 - Bản nhóm build (catalog 1.6.1, cart 1.4.1, cart 1.5.1) qua G1–G6
+  ---
+  duration_ms: 299.8003
+  type: 'test'
+  ...
+# Subtest: G1: tệp bị sửa sau build thì bị chặn
+ok 5 - G1: tệp bị sửa sau build thì bị chặn
+  ---
+  duration_ms: 257.1565
+  type: 'test'
+  ...
+# Subtest: G1: sửa remote-meta.json ngay trong artifact store (để lách G2) cũng bị chặn
+ok 6 - G1: sửa remote-meta.json ngay trong artifact store (để lách G2) cũng bị chặn
+  ---
+  duration_ms: 257.3497
+  type: 'test'
+  ...
+# Subtest: G3: remote cần @shop/ds 4.0 thì bị chặn khi shell còn cung cấp 3.2
+ok 7 - G3: remote cần @shop/ds 4.0 thì bị chặn khi shell còn cung cấp 3.2
+  ---
+  duration_ms: 261.7935
+  type: 'test'
+  ...
+# Subtest: G5: remote khai báo route của đội khác (/wishlist, /cart) thì bị chặn
+ok 8 - G5: remote khai báo route của đội khác (/wishlist, /cart) thì bị chặn
+  ---
+  duration_ms: 240.5902
+  type: 'test'
+  ...
+# Subtest: Deploy bị từ chối: manifest không đổi, deploy-log có dòng rejected
+ok 9 - Deploy bị từ chối: manifest không đổi, deploy-log có dòng rejected
+  ---
+  duration_ms: 245.0239
+  type: 'test'
+  ...
+# Subtest: Deploy lại đúng version đang chạy: không ghi manifest, không tăng revision
+ok 10 - Deploy lại đúng version đang chạy: không ghi manifest, không tăng revision
+  ---
+  duration_ms: 236.2839
+  type: 'test'
+  ...
+# Subtest: Deploy rồi rollback: hai dòng ok, artifact cũ còn nguyên, shell không đổi
+ok 11 - Deploy rồi rollback: hai dòng ok, artifact cũ còn nguyên, shell không đổi
+  ---
+  duration_ms: 290.5628
+  type: 'test'
+  ...
+# Subtest: Rollback cũng qua cổng: artifact bị sửa trên store thì rollback bị từ chối
+ok 12 - Rollback cũng qua cổng: artifact bị sửa trên store thì rollback bị từ chối
+  ---
+  duration_ms: 257.2875
+  type: 'test'
+  ...
+# Subtest: Sửa manifest tay không qua cổng, để lại dấu trong log, và rollback được về bản trước
+ok 13 - Sửa manifest tay không qua cổng, để lại dấu trong log, và rollback được về bản trước
+  ---
+  duration_ms: 251.1727
+  type: 'test'
+  ...
+# Subtest: Shell: bỏ major 1 khi remote còn dùng bị S2 chặn (câu hỏi 8); thứ tự expand → migrate → contract qua được
+ok 14 - Shell: bỏ major 1 khi remote còn dùng bị S2 chặn (câu hỏi 8); thứ tự expand → migrate → contract qua được
+  ---
+  duration_ms: 517.9702
+  type: 'test'
+  ...
+# Subtest: Shell: S3 chặn shell mới không còn thỏa dải thư viện remote cần
+ok 15 - Shell: S3 chặn shell mới không còn thỏa dải thư viện remote cần
+  ---
+  duration_ms: 273.5224
+  type: 'test'
+  ...
+# Subtest: Artifact bất biến: publish lại giống hệt là no-op, khác một byte là E_IMMUTABLE
+ok 16 - Artifact bất biến: publish lại giống hệt là no-op, khác một byte là E_IMMUTABLE
+  ---
+  duration_ms: 242.8958
+  type: 'test'
+  ...
+# Subtest: remote-meta.json ghi sha256 khớp tệp và bundledPackages đúng
+ok 17 - remote-meta.json ghi sha256 khớp tệp và bundledPackages đúng
+  ---
+  duration_ms: 239.9651
+  type: 'test'
+  ...
+# Subtest: Không khóa: hai deploy song song làm mất một cập nhật (lý do cần khóa)
+ok 18 - Không khóa: hai deploy song song làm mất một cập nhật (lý do cần khóa)
+  ---
+  duration_ms: 780.6976
+  type: 'test'
+  ...
+# Subtest: Có khóa: hai deploy song song đều được ghi, revision tăng đúng 2
+ok 19 - Có khóa: hai deploy song song đều được ghi, revision tăng đúng 2
+  ---
+  duration_ms: 1222.3543
+  type: 'test'
+  ...
+# Subtest: semver: dải version thư viện chia sẻ (G3)
+ok 20 - semver: dải version thư viện chia sẻ (G3)
+  ---
+  duration_ms: 1.69
+  type: 'test'
+  ...
+# Subtest: G6: selector trong [data-remote="catalog"] thì qua, kể cả trong @media
+ok 21 - G6: selector trong [data-remote="catalog"] thì qua, kể cả trong @media
+  ---
+  duration_ms: 1.4612
+  type: 'test'
+  ...
+# Subtest: G6: CSS toàn cục của catalog 1.6.0 bị bắt, kèm số dòng
+ok 22 - G6: CSS toàn cục của catalog 1.6.0 bị bắt, kèm số dòng
+  ---
+  duration_ms: 0.4224
+  type: 'test'
+  ...
+# Subtest: G6: phạm vi của remote khác, tiền tố giả, at-rule toàn cục đều bị bắt
+ok 23 - G6: phạm vi của remote khác, tiền tố giả, at-rule toàn cục đều bị bắt
+  ---
+  duration_ms: 0.2113
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6850.0892
+
+# exit 0

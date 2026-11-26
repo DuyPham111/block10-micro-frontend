@@ -1,0 +1,52 @@
+/* CSS của shell. Token lấy từ @shop/ds (--ds-*). Nút giỏ hàng dùng class .btn — chính là
+   class mà catalog 1.6.0 khai báo toàn cục và ghi đè (ca F6). */
+
+.sh-header { position: sticky; top: 0; z-index: 10; background: var(--ds-color-surface); border-bottom: 1px solid var(--ds-color-line); }
+.sh-header-inner { max-width: 1120px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.sh-logo { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ds-color-ink); text-decoration: none; }
+.sh-logo span { color: var(--ds-color-primary); }
+.sh-nav { display: flex; gap: 4px; }
+.sh-nav a { color: var(--ds-color-muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-weight: 500; }
+.sh-nav a:hover, .sh-nav a[aria-current] { color: var(--ds-color-ink); background: var(--ds-color-bg); }
+.sh-spacer { flex: 1; }
+.sh-auth { display: flex; align-items: center; gap: 8px; color: var(--ds-color-muted); font-size: 0.9rem; }
+.sh-user { font-weight: 600; color: var(--ds-color-ink); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--ds-color-primary);
+  color: var(--ds-color-on-primary);
+}
+
+.sh-outlet { display: block; max-width: 1120px; margin: 0 auto; padding: 24px 16px 40px; min-height: 360px; }
+.sh-loading { margin: 0; padding: 28px; border: 1px dashed var(--ds-color-line); border-radius: var(--ds-radius); color: var(--ds-color-muted); }
+.sh-home h1 { margin: 0 0 8px; }
+.sh-link { color: var(--ds-color-primary); font-weight: 600; }
+
+.sh-fallback { padding: 22px 24px; border-radius: var(--ds-radius); background: var(--ds-color-warn-bg); border: 1px solid var(--ds-color-warn-line); }
+.sh-fallback h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.sh-fallback p { margin: 0 0 12px; }
+.sh-meta { color: var(--ds-color-muted); font-size: 0.85rem; }
+.sh-meta code { background: rgb(0 0 0 / 0.06); padding: 1px 5px; border-radius: 4px; }
+
+.sh-footer { border-top: 1px solid var(--ds-color-line); background: var(--ds-color-surface); }
+#sh-panel { max-width: 1120px; margin: 0 auto; padding: 14px 16px; font-size: 0.85rem; }
+.sh-panel-head { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; color: var(--ds-color-muted); }
+.sh-panel-head b { color: var(--ds-color-ink); }
+.sh-panel-table { width: 100%; border-collapse: collapse; }
+.sh-panel-table th, .sh-panel-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--ds-color-line); }
+.sh-panel-table th { color: var(--ds-color-muted); font-weight: 600; }
+.sh-num { text-align: right; font-variant-numeric: tabular-nums; }
+.sh-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--ds-color-bg); }
+.sh-st-mounted .sh-pill { background: var(--ds-color-ok-bg); color: var(--ds-color-ok); }
+.sh-st-fallback .sh-pill { background: var(--ds-color-warn-bg); color: var(--ds-color-warn); }
+@media (max-width: 640px) {
+  .sh-panel-table th:nth-child(4), .sh-panel-table td:nth-child(4) { display: none; }
+}

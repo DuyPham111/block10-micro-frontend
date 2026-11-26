@@ -1,0 +1,5 @@
+{
+  "/": { "owner": "platform", "title": "Trang chủ" },
+  "/products": { "owner": "catalog", "prefix": true, "title": "Sản phẩm" },
+  "/cart": { "owner": "cart", "title": "Giỏ hàng" }
+}

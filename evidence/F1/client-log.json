@@ -1,0 +1,16 @@
+[
+  {
+    "receivedMs": 500,
+    "at": "2026-11-26T15:35:13.898Z",
+    "shell": "7173a6334692",
+    "manifestRev": 1,
+    "type": "remote-error",
+    "code": "LOAD_FAILED",
+    "remote": "catalog",
+    "version": "1.4.0",
+    "attemptId": "L3",
+    "route": "/products",
+    "stage": "import",
+    "message": "Failed to fetch dynamically imported module: http://127.0.0.1:4321/artifacts/catalog/1.4.0/remote.js"
+  }
+]

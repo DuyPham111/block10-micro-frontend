@@ -1,0 +1,77 @@
+{
+  "id": "E2",
+  "title": "Mở rộng: R5 module sai hình dạng, R7 chờ unmount xong mới mount",
+  "pass": true,
+  "durationMs": 2273,
+  "ranAt": "2026-11-26T15:35:41.932Z",
+  "environment": {
+    "node": "v22.16.0",
+    "os": "Windows_NT 10.0.26300",
+    "browser": "Edg/158.0.4370.45"
+  },
+  "checks": [
+    {
+      "what": "R5: module tải được nhưng không có mount() → INVALID_MODULE",
+      "expected": "deploy exit 0 (cổng không đọc export); fallback INVALID_MODULE",
+      "observed": "exit 0; catalog@1.4.0-r5: fallback / INVALID_MODULE — module catalog 1.4.0-r5 sai hình dạng (contract=1.0, mount: undefined)",
+      "ok": true
+    },
+    {
+      "what": "R5: có bản ghi /__log/client",
+      "expected": "1 bản ghi INVALID_MODULE",
+      "observed": "INVALID_MODULE catalog@1.4.0-r5",
+      "ok": true
+    },
+    {
+      "what": "R7: unmount bất đồng bộ của catalog (600 ms) xong rồi cart mới bắt đầu mount",
+      "expected": "unmount kéo dài ≥ 550 ms; mount:start của cart ≥ unmount:end của catalog",
+      "observed": "deploy exit 0; unmount 379 → 991 (612 ms); cart mount:start 1001",
+      "ok": true
+    },
+    {
+      "what": "R7: cart vẫn hiển thị đúng",
+      "expected": "cart 1.3.0 đang chạy",
+      "observed": "cart@1.3.0: mounted",
+      "ok": true
+    }
+  ],
+  "steps": [
+    {
+      "kind": "note",
+      "text": "POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- release catalog 1.4.0-r5",
+      "exit": 0,
+      "out": "✓ build catalog@1.4.0-r5  (Chỉ để test R5: export start thay vì mount → INVALID_MODULE (ca E2).)\n✓ publish catalog@1.4.0-r5 → .lab-state/artifacts/catalog/1.4.0-r5 (digest 3648232e9037…)"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- deploy catalog 1.4.0-r5",
+      "exit": 0,
+      "out": "Cổng deploy catalog 1.4.0 → 1.4.0-r5\n  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (3648232e9037…)\n  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1\n  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0\n  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []\n  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog\n  ✓ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — 20 rule, tất cả trong phạm vi\n✓ deploy catalog 1.4.0 → 1.4.0-r5 · manifest rev 2"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- release catalog 1.4.0-r7",
+      "exit": 0,
+      "out": "✓ build catalog@1.4.0-r7  (Chỉ để test R7: unmount bất đồng bộ mất 600 ms (ca E2).)\n✓ publish catalog@1.4.0-r7 → .lab-state/artifacts/catalog/1.4.0-r7 (digest 403597208acb…)"
+    },
+    {
+      "kind": "cmd",
+      "cmd": "npm run mf -- deploy catalog 1.4.0-r7",
+      "exit": 0,
+      "out": "Cổng deploy catalog 1.4.0-r5 → 1.4.0-r7\n  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (403597208acb…)\n  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1\n  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0\n  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []\n  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog\n  ✓ G6 CSS của remote nằm trong [data-remote=\"catalog\"] — 20 rule, tất cả trong phạm vi\n✓ deploy catalog 1.4.0-r5 → 1.4.0-r7 · manifest rev 3"
+    }
+  ],
+  "data": {},
+  "screenshots": [],
+  "files": [
+    "lifecycle.json",
+    "client-log.json",
+    "commands.txt",
+    "console.txt"
+  ],
+  "error": null
+}

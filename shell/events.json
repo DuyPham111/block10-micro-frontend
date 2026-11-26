@@ -1,0 +1,8 @@
+{
+  "cart:changed": {
+    "kind": "notification",
+    "owner": "cart",
+    "payload": "none",
+    "note": "Chỉ báo 'giỏ hàng đã đổi', KHÔNG kèm dữ liệu. Bên nhận tự hỏi lại Cart API, nên bỏ lỡ thông báo chỉ làm chậm cập nhật chứ không làm sai dữ liệu."
+  }
+}

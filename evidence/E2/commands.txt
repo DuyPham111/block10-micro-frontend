@@ -1,0 +1,33 @@
+# POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)
+
+> npm run mf -- release catalog 1.4.0-r5
+✓ build catalog@1.4.0-r5  (Chỉ để test R5: export start thay vì mount → INVALID_MODULE (ca E2).)
+✓ publish catalog@1.4.0-r5 → .lab-state/artifacts/catalog/1.4.0-r5 (digest 3648232e9037…)
+(exit 0)
+
+> npm run mf -- deploy catalog 1.4.0-r5
+Cổng deploy catalog 1.4.0 → 1.4.0-r5
+  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (3648232e9037…)
+  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1
+  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0
+  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []
+  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog
+  ✓ G6 CSS của remote nằm trong [data-remote="catalog"] — 20 rule, tất cả trong phạm vi
+✓ deploy catalog 1.4.0 → 1.4.0-r5 · manifest rev 2
+(exit 0)
+
+> npm run mf -- release catalog 1.4.0-r7
+✓ build catalog@1.4.0-r7  (Chỉ để test R7: unmount bất đồng bộ mất 600 ms (ca E2).)
+✓ publish catalog@1.4.0-r7 → .lab-state/artifacts/catalog/1.4.0-r7 (digest 403597208acb…)
+(exit 0)
+
+> npm run mf -- deploy catalog 1.4.0-r7
+Cổng deploy catalog 1.4.0-r5 → 1.4.0-r7
+  ✓ G1 Artifact và remote-meta.json tồn tại, sha256 khớp — 2 tệp khớp sha256, digest khớp lúc publish (403597208acb…)
+  ✓ G2 contractMajor thuộc danh sách shell hỗ trợ — remote cần major 1, shell 2.3.0 hỗ trợ major 1
+  ✓ G3 Bản thư viện chia sẻ shell cung cấp thỏa dải remote cần — @shop/ds: cần ^3.0.0, shell có 3.2.0
+  ✓ G4 Remote không đóng gói thư viện shell chia sẻ — bundledPackages: []
+  ✓ G5 Route của remote khớp bảng sở hữu route — [/products] thuộc catalog
+  ✓ G6 CSS của remote nằm trong [data-remote="catalog"] — 20 rule, tất cả trong phạm vi
+✓ deploy catalog 1.4.0-r5 → 1.4.0-r7 · manifest rev 3
+(exit 0)

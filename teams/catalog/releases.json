@@ -1,0 +1,34 @@
+{
+  "team": "catalog",
+  "defaults": {
+    "contract": "1.0",
+    "routes": ["/products"],
+    "requires": { "@shop/ds": "^3.0.0" },
+    "css": ["remote.css"]
+  },
+  "versions": {
+    "1.4.0": { "by": "starter", "note": "Bản chuẩn." },
+    "1.5.0": { "by": "starter", "note": "mount vẽ một phần DOM rồi phát sinh lỗi (ca F3).", "flags": { "throwInMount": true } },
+    "1.6.0": {
+      "by": "starter",
+      "note": "Khối khuyến mãi với CSS toàn cục: .btn trùng class của shell, ghi đè :root --ds-color-primary; không gỡ <style> khi unmount (ca F6).",
+      "css": ["remote.css", "promo.global.css"],
+      "flags": { "promo": true, "keepStyleOnUnmount": true }
+    },
+    "1.6.1": {
+      "by": "nhóm",
+      "note": "Sửa 1.6.0: CSS trong [data-remote=\"catalog\"], gỡ <style> khi unmount (ca F6).",
+      "css": ["remote.css", "promo.scoped.css"],
+      "flags": { "promo": true }
+    },
+    "1.7.0": { "by": "starter", "note": "Như 1.4.0, chân vùng catalog ghi \"catalog 1.7.0\" (ca F8).", "flags": { "showVersion": true } },
+    "2.0.0": {
+      "by": "nhóm",
+      "note": "MIGRATE: chuyển sang contract major 2 (ctx.router.push), để shell bỏ được major 1 (ca E1).",
+      "contract": "2.0",
+      "flags": { "contractV2": true, "showVersion": true }
+    },
+    "1.4.0-r5": { "by": "test", "note": "Chỉ để test R5: export start thay vì mount → INVALID_MODULE (ca E2).", "flags": { "noMount": true } },
+    "1.4.0-r7": { "by": "test", "note": "Chỉ để test R7: unmount bất đồng bộ mất 600 ms (ca E2).", "flags": { "slowUnmount": true } }
+  }
+}

@@ -1,0 +1,24 @@
+/* catalog 1.6.1 (nhóm build): cùng khối khuyến mãi, nhưng mọi selector trong [data-remote="catalog"].
+   Biến màu cũng chỉ đổi trong vùng catalog: biến CSS kế thừa theo cây DOM nên không lan lên header. */
+[data-remote="catalog"] {
+  --ds-color-primary: #c00;
+}
+[data-remote="catalog"] .btn {
+  display: inline-flex;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: #c00;
+}
+[data-remote="catalog"] .ct-promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fdecec;
+}

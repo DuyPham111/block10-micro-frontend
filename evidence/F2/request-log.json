@@ -1,0 +1,182 @@
+[
+  {
+    "id": 57,
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "startMs": 301,
+    "endMs": 306,
+    "fault": null
+  },
+  {
+    "id": 58,
+    "method": "GET",
+    "path": "/shared/ds/3.2.0/ds.css",
+    "status": 200,
+    "startMs": 330,
+    "endMs": 335,
+    "fault": null
+  },
+  {
+    "id": 59,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/shell.css",
+    "status": 200,
+    "startMs": 333,
+    "endMs": 336,
+    "fault": null
+  },
+  {
+    "id": 60,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/shell.js",
+    "status": 200,
+    "startMs": 334,
+    "endMs": 337,
+    "fault": null
+  },
+  {
+    "id": 61,
+    "method": "GET",
+    "path": "/shared/ds/3.2.0/ds.js",
+    "status": 200,
+    "startMs": 365,
+    "endMs": 367,
+    "fault": null
+  },
+  {
+    "id": 62,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/auth.js",
+    "status": 200,
+    "startMs": 367,
+    "endMs": 370,
+    "fault": null
+  },
+  {
+    "id": 63,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/bus.js",
+    "status": 200,
+    "startMs": 369,
+    "endMs": 372,
+    "fault": null
+  },
+  {
+    "id": 64,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/devpanel.js",
+    "status": 200,
+    "startMs": 371,
+    "endMs": 373,
+    "fault": null
+  },
+  {
+    "id": 65,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/loader.js",
+    "status": 200,
+    "startMs": 372,
+    "endMs": 374,
+    "fault": null
+  },
+  {
+    "id": 66,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/semver.js",
+    "status": 200,
+    "startMs": 386,
+    "endMs": 388,
+    "fault": null
+  },
+  {
+    "id": 67,
+    "method": "GET",
+    "path": "/manifest.json",
+    "status": 200,
+    "startMs": 416,
+    "endMs": 418,
+    "fault": null
+  },
+  {
+    "id": 68,
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 204,
+    "startMs": 416,
+    "endMs": 417,
+    "fault": null
+  },
+  {
+    "id": 69,
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 204,
+    "startMs": 464,
+    "endMs": 464,
+    "fault": null
+  },
+  {
+    "id": 70,
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "startMs": 538,
+    "endMs": 539,
+    "fault": null
+  },
+  {
+    "id": 71,
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200,
+    "startMs": 546,
+    "endMs": 546,
+    "fault": null
+  },
+  {
+    "id": 72,
+    "method": "GET",
+    "path": "/artifacts/catalog/1.4.0/remote.js",
+    "status": 200,
+    "startMs": 636,
+    "endMs": 10644,
+    "fault": "delay 10000 ms"
+  },
+  {
+    "id": 73,
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 204,
+    "startMs": 648,
+    "endMs": 648,
+    "fault": null
+  },
+  {
+    "id": 74,
+    "method": "GET",
+    "path": "/artifacts/cart/1.3.0/remote.js",
+    "status": 200,
+    "startMs": 4636,
+    "endMs": 4638,
+    "fault": null
+  },
+  {
+    "id": 75,
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200,
+    "startMs": 4647,
+    "endMs": 4647,
+    "fault": null
+  },
+  {
+    "id": 76,
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 204,
+    "startMs": 4650,
+    "endMs": 4650,
+    "fault": null
+  }
+]

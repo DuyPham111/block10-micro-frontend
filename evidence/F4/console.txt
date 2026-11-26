@@ -1,0 +1,1 @@
+[tab 1] warn: [shell] INCOMPATIBLE cart@2.0.0 L3 — cart 2.0.0 cần contract major 2; shell 2.3.0 hỗ trợ major 1

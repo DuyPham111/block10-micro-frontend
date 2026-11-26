@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPORT · Block 10: Micro frontend và independent deployment (ShopLite)</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d8dee4; --bg:#ffffff; --soft:#f6f8fa; --brand:#765343; --accent:#0969da; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); max-width: 1400px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 24px 16px; border-right: 1px solid var(--line); font-size: 13.5px; }
+  nav b { display: block; margin-bottom: 8px; color: var(--brand); }
+  nav a { display: block; padding: 3px 6px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+  nav a.l3 { padding-left: 18px; font-size: 13px; }
+  nav a:hover { background: var(--soft); color: var(--ink); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 23px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 28px 0 8px; color: var(--brand); }
+  h4 { font-size: 16px; margin: 20px 0 6px; }
+  p, ul, ol { margin: 8px 0 12px; }
+  li { margin: 3px 0; }
+  a { color: var(--accent); }
+  code { font: 13.5px/1.4 "Cascadia Code", Consolas, "Courier New", monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  pre { background: #1f2430; color: #e6edf3; padding: 14px 16px; border-radius: 8px; overflow: auto; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .table { overflow-x: auto; margin: 10px 0 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  td img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  blockquote { margin: 12px 0; padding: 8px 14px; border-left: 4px solid var(--brand); background: var(--soft); }
+  .note { color: var(--muted); font-size: 13px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); } main { padding: 20px 16px 60px; } }
+  @media print { nav { display: none; } .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav><b>Mục lục</b>
+<a class="l2" href="#mục-lục">Mục lục</a>
+<a class="l2" href="#1-kết-quả-cuối-cùng">1. Kết quả cuối cùng</a>
+<a class="l3" href="#11-đối-chiếu-với-yêu-cầu-nộp">1.1 Đối chiếu với yêu cầu nộp</a>
+<a class="l2" href="#2-bài-toán-và-phạm-vi">2. Bài toán và phạm vi</a>
+<a class="l2" href="#3-kiến-trúc-tổng-thể">3. Kiến trúc tổng thể</a>
+<a class="l2" href="#4-các-lựa-chọn-và-lý-do">4. Các lựa chọn và lý do</a>
+<a class="l3" href="#41-tách-thành-micro-frontend">4.1 Tách thành micro frontend</a>
+<a class="l3" href="#42-phương-pháp-tích-hợp-runtime-composition">4.2 Phương pháp tích hợp: runtime composition</a>
+<a class="l3" href="#43-cơ-chế-ghép-es-module--import-map--manifest-json">4.3 Cơ chế ghép: ES module + import map + manifest JSON</a>
+<a class="l3" href="#44-remote-viết-bằng-javascript-thuần-không-framework-ui">4.4 Remote viết bằng JavaScript thuần, không framework UI</a>
+<a class="l3" href="#45-contract-mountunmount-ctx-đóng-băng-version-majorminor-viết-thành-kiểu-typescript">4.5 Contract: <code>mount</code>/<code>unmount</code>, <code>ctx</code> đóng băng, version <code>major.minor</code>, viết thành kiểu TypeScript</a>
+<a class="l3" href="#46-route-chỉ-shell-đổi-url-bộ-lọc-nằm-trong-url">4.6 Route: chỉ shell đổi URL, bộ lọc nằm trong URL</a>
+<a class="l3" href="#47-đăng-nhập-phiên-là-cookie-httponly-remote-chỉ-đọc-ctxuser">4.7 Đăng nhập: phiên là cookie HttpOnly, remote chỉ đọc <code>ctx.user</code></a>
+<a class="l3" href="#48-dữ-liệu-chung-cart-api--thông-báo-giỏ-đã-đổi-không-kèm-dữ-liệu">4.8 Dữ liệu chung: Cart API + thông báo &quot;giỏ đã đổi&quot; không kèm dữ liệu</a>
+<a class="l3" href="#49-css-phạm-vi-data-remote-remote-tự-gỡ-style-cổng-g6">4.9 CSS: phạm vi <code>[data-remote]</code>, remote tự gỡ <code>&lt;style&gt;</code>, cổng G6</a>
+<a class="l3" href="#410-thư-viện-dùng-chung-chỉ-shopds-qua-import-map-của-shell">4.10 Thư viện dùng chung: chỉ <code>@shop/ds</code>, qua import map của shell</a>
+<a class="l3" href="#411-loader-một-hạn-chót-3-s-mã-lượt-gắn-với-route-bỏ-kết-quả-muộn">4.11 Loader: một hạn chót 3 s, mã lượt gắn với route, bỏ kết quả muộn</a>
+<a class="l3" href="#412-fallback-nằm-trong-vùng-của-remote">4.12 Fallback nằm trong vùng của remote</a>
+<a class="l3" href="#413-báo-lỗi-phía-trình-duyệt-về-__logclient-kèm-mã-lượt">4.13 Báo lỗi phía trình duyệt về <code>/__log/client</code>, kèm mã lượt</a>
+<a class="l3" href="#414-cổng-kiểm-tra-chạy-lúc-deploy-g1g6-cho-remote-s1s4-cho-shell">4.14 Cổng kiểm tra chạy lúc deploy: G1–G6 cho remote, S1–S4 cho shell</a>
+<a class="l3" href="#415-artifact-store-bất-biến-theo-version-có-digest">4.15 Artifact store bất biến theo version, có digest</a>
+<a class="l3" href="#416-manifest-một-tệp-json-ghi-nguyên-tử-có-khóa">4.16 Manifest: một tệp JSON, ghi nguyên tử, có khóa</a>
+<a class="l3" href="#417-shell-cũng-là-artifact-có-version-deploy-qua-manifest">4.17 Shell cũng là artifact có version, deploy qua manifest</a>
+<a class="l3" href="#418-rollback--deploy-bản-trước-qua-cùng-cổng">4.18 Rollback = deploy bản trước, qua cùng cổng</a>
+<a class="l3" href="#419-deploy-logjsonl-ghi-mọi-kết-quả">4.19 <code>deploy-log.jsonl</code> ghi mọi kết quả</a>
+<a class="l3" href="#420-máy-chủ-nodejs-22-http-thuần-một-tiến-trình">4.20 Máy chủ: Node.js 22 <code>http</code> thuần, một tiến trình</a>
+<a class="l3" href="#421-build-script-tự-viết-cờ-build-tái-lập-được">4.21 Build: script tự viết, cờ build, tái lập được</a>
+<a class="l3" href="#422-kiểm-thử-nodetest--puppeteer-core-điều-khiển-trình-duyệt-có-sẵn">4.22 Kiểm thử: <code>node:test</code> + puppeteer-core điều khiển trình duyệt có sẵn</a>
+<a class="l3" href="#423-triển-khai-node--npm-không-docker">4.23 Triển khai: Node + npm, không Docker</a>
+<a class="l2" href="#5-bảng-tóm-tắt-lựa-chọn">5. Bảng tóm tắt lựa chọn</a>
+<a class="l2" href="#6-r1r9-g1g6-s1s4-ở-đâu-trong-code-kiểm-bằng-ca-nào">6. R1–R9, G1–G6, S1–S4: ở đâu trong code, kiểm bằng ca nào</a>
+<a class="l2" href="#7-deploy-và-rollback">7. Deploy và rollback</a>
+<a class="l3" href="#71-một-đội-phát-hành-thế-nào">7.1 Một đội phát hành thế nào</a>
+<a class="l3" href="#72-một-lần-deploy-đi-qua-những-bước-nào">7.2 Một lần deploy đi qua những bước nào</a>
+<a class="l3" href="#73-cache-vì-sao-deploy-có-hiệu-lực-ngay-ở-lần-tải-sau">7.3 Cache: vì sao deploy có hiệu lực ngay ở lần tải sau</a>
+<a class="l3" href="#74-rollback-và-tab-đang-mở">7.4 Rollback và tab đang mở</a>
+<a class="l3" href="#75-khi-nào-shell-phải-deploy-trước-đổi-contract-major-e1">7.5 Khi nào shell phải deploy trước: đổi contract major (E1)</a>
+<a class="l3" href="#76-thay-đổi-nào-deploy-riêng-được">7.6 Thay đổi nào deploy riêng được</a>
+<a class="l3" href="#77-hai-lớp-phòng-thủ-khi-manifest-bị-sửa-tay">7.7 Hai lớp phòng thủ khi manifest bị sửa tay</a>
+<a class="l3" href="#78-triển-khai-thật-lab-ánh-xạ-sang-hạ-tầng-thế-nào">7.8 Triển khai thật: lab ánh xạ sang hạ tầng thế nào</a>
+<a class="l2" href="#8-kiểm-thử-và-bằng-chứng">8. Kiểm thử và bằng chứng</a>
+<a class="l2" href="#9-lỗi-đã-gặp-và-cách-sửa">9. Lỗi đã gặp và cách sửa</a>
+<a class="l2" href="#10-giới-hạn-và-hướng-phát-triển">10. Giới hạn và hướng phát triển</a>
+<a class="l2" href="#11-trả-lời-câu-hỏi-kết-thúc">11. Trả lời câu hỏi kết thúc</a>
+<a class="l2" href="#12-kết-luận">12. Kết luận</a>
+<a class="l2" href="#phụ-lục-môi-trường-và-phiên-bản">Phụ lục: môi trường và phiên bản</a>
+</nav>
+<main>
+<p class="note">Dựng từ REPORT.md bằng <code>npm run report</code>. Số liệu và đường dẫn bằng chứng trỏ vào thư mục <code>evidence/</code> cạnh tệp này.</p>
+<h1 id="report--block-10-micro-frontend-và-independent-deployment-shoplite">REPORT · Block 10: Micro frontend và independent deployment (ShopLite)</h1>
+<p>Nhóm 07 · 23127045 · 23127102 · 23127159 · 23127183 · 23127393</p>
+<p>Báo cáo này giải thích <strong>các lựa chọn của nhóm dẫn tới kết quả cuối cùng</strong>: chọn gì, không chọn gì, vì sao, và chấp nhận đánh đổi nào.</p>
+<ul><li>Mọi con số lấy từ lượt chạy thật <code>npm run evidence</code>, lưu trong <a href="evidence/">evidence/</a>. Tổng hợp ở <a href="evidence/SUMMARY.md">evidence/SUMMARY.md</a>; mỗi ca có thư mục riêng <code>evidence/&lt;ca&gt;/</code>.
+</li><li>Bản HTML: <a href="REPORT.html">REPORT.html</a>, dựng từ chính tệp này bằng <code>npm run report</code>, mở offline được.
+</li><li>Đối chiếu từng yêu cầu của đề với nơi hiện thực và bằng chứng: <a href="AUDIT.md">AUDIT.md</a>. Hướng dẫn triển khai: <a href="README.md">README.md</a>.
+</li></ul>
+<h2 id="mục-lục">Mục lục</h2>
+<ol><li><a href="#1-kết-quả-cuối-cùng">Kết quả cuối cùng</a>
+</li><li><a href="#2-bài-toán-và-phạm-vi">Bài toán và phạm vi</a>
+</li><li><a href="#3-kiến-trúc-tổng-thể">Kiến trúc tổng thể</a>
+</li><li><a href="#4-các-lựa-chọn-và-lý-do">Các lựa chọn và lý do</a>
+</li><li><a href="#5-bảng-tóm-tắt-lựa-chọn">Bảng tóm tắt lựa chọn</a>
+</li><li><a href="#6-r1r9-g1g6-s1s4-ở-đâu-trong-code-kiểm-bằng-ca-nào">R1–R9, G1–G6, S1–S4: ở đâu trong code, kiểm bằng ca nào</a>
+</li><li><a href="#7-deploy-và-rollback">Deploy và rollback</a>
+</li><li><a href="#8-kiểm-thử-và-bằng-chứng">Kiểm thử và bằng chứng</a>
+</li><li><a href="#9-lỗi-đã-gặp-và-cách-sửa">Lỗi đã gặp và cách sửa</a>
+</li><li><a href="#10-giới-hạn-và-hướng-phát-triển">Giới hạn và hướng phát triển</a>
+</li><li><a href="#11-trả-lời-câu-hỏi-kết-thúc">Trả lời câu hỏi kết thúc</a>
+</li><li><a href="#12-kết-luận">Kết luận</a>
+</li><li><a href="#phụ-lục-môi-trường-và-phiên-bản">Phụ lục: môi trường và phiên bản</a>
+</li></ol>
+<h2 id="1-kết-quả-cuối-cùng">1. Kết quả cuối cùng</h2>
+<div class="table"><table><thead><tr><th>Đại lượng</th><th>Kết quả</th><th>Minh chứng</th></tr></thead><tbody><tr><td>H0, F1–F8 đạt &quot;kết quả cần đạt&quot; của đề</td><td><strong>9/9 ca</strong></td><td><a href="evidence/SUMMARY.md">SUMMARY.md</a></td></tr><tr><td>Ca nhóm thêm: E1 (đổi contract major, shell deploy trước), E2 (R5, R7)</td><td><strong>2/2 ca</strong></td><td><a href="evidence/E1/result.md">E1</a>, <a href="evidence/E2/result.md">E2</a></td></tr><tr><td>Tổng phép kiểm, mỗi phép ghi &quot;cần thấy&quot; và &quot;thấy&quot;</td><td><strong>65/65</strong></td><td><a href="evidence/SUMMARY.md">SUMMARY.md</a></td></tr><tr><td>Unit test (cổng, deploy, rollback, khóa, bất biến, CSS, semver)</td><td><strong>23/23</strong></td><td><a href="evidence/test-output.txt">test-output.txt</a></td></tr><tr><td>H0: mỗi entry một request, kể cả sau khi Back gắn lại catalog</td><td>catalog <strong>1</strong>, cart <strong>1</strong>, <code>@shop/ds</code> <strong>1</strong></td><td><a href="evidence/H0/request-log.json">H0/request-log.json</a></td></tr><tr><td>F2: catalog trễ 10 s, người dùng sang /cart ở giây 4</td><td>TIMEOUT ở <strong>≈ 3 000 ms</strong>, cart hiện ở <strong>≈ 4 000 ms</strong>, response catalog ở <strong>≈ 10 000 ms</strong> bị bỏ (<code>LATE_IGNORED</code>)</td><td><a href="evidence/F2/timeline.json">F2/timeline.json</a></td></tr><tr><td>F4: cart 2.0.0 cần contract major 2</td><td>Cổng từ chối <strong>G2</strong>, manifest <strong>không đổi</strong>; sửa tay manifest thì <strong>0 request</strong> tới entry 2.0.0, fallback <code>INCOMPATIBLE</code></td><td><a href="evidence/F4/result.md">F4/</a></td></tr><tr><td>F6: CSS toàn cục của catalog 1.6.0</td><td>Nút giỏ của shell <strong>16px → 32px</strong>, nền <strong>#765343 → #c00</strong>; bản 1.6.1 đo 3 lần <strong>giống hệt</strong>, không còn <code>&lt;style&gt;</code> sau unmount</td><td><a href="evidence/F6/computed-style.json">F6/computed-style.json</a></td></tr><tr><td>F7: listener không được hủy</td><td>handlerCalls: 1.5.0 tăng <strong>5</strong>, 1.5.1 tăng <strong>đúng 1</strong></td><td><a href="evidence/F7/handler-calls.json">F7/handler-calls.json</a></td></tr><tr><td>F8: deploy catalog 1.7.0 rồi rollback</td><td>Hash shell <strong>giống nhau ở 3 tab</strong>; tab B 1.7.0, tab C 1.4.0; deploy-log <strong>2 dòng ok</strong></td><td><a href="evidence/F8/tabs.json">F8/tabs.json</a>, <a href="evidence/F8/deploy-log.jsonl">F8/deploy-log.jsonl</a></td></tr><tr><td>E1: đổi contract major</td><td>Shell 2.6.0 bị <strong>S2</strong> chặn khi remote còn major 1; đúng thứ tự shell 2.5.0 → cart, catalog 2.0.0 → shell 2.6.0 thì qua; rollback cart lúc đó bị <strong>G2</strong> chặn</td><td><a href="evidence/E1/deploy-log.jsonl">E1/deploy-log.jsonl</a></td></tr><tr><td>Khóa ghi manifest</td><td>Không khóa: 2 deploy song song <strong>mất 1</strong>; có khóa: <strong>cả 2</strong> được ghi</td><td>unit test 18, 19</td></tr></tbody></table></div>
+<p>Các con số đếm (số request, số bản ghi, handlerCalls, version, mã bản build) giống nhau ở mọi lần chạy; số mili giây lệch nhẹ giữa các lần.</p>
+<h3 id="11-đối-chiếu-với-yêu-cầu-nộp">1.1 Đối chiếu với yêu cầu nộp</h3>
+<div class="table"><table><thead><tr><th>Yêu cầu của thầy</th><th>Đáp ứng ở đâu</th></tr></thead><tbody><tr><td>Mã nguồn</td><td><code>shell/</code>, <code>teams/catalog/</code>, <code>teams/cart/</code>, <code>shared/ds/</code>, <code>server/</code>, <code>lib/</code>, <code>tools/</code>, <code>tests/</code></td></tr><tr><td>Data</td><td><a href="data/README.md"><code>data/</code></a>: sản phẩm, người dùng, giỏ ban đầu; dữ liệu đo được của 11 ca ở <a href="evidence/SUMMARY.md"><code>evidence/</code></a></td></tr><tr><td>README.md hướng dẫn triển khai</td><td><a href="README.md">README.md</a>: môi trường, cài đặt, chạy, biến môi trường, phát hành từng đội, triển khai thật, sự cố thường gặp</td></tr><tr><td>REPORT.md giải thích lựa chọn &quot;chọn X vì…, không chọn Y vì…&quot;</td><td><a href="#4-các-lựa-chọn-và-lý-do">§4</a>: <strong>23 lựa chọn</strong>, mỗi lựa chọn có <em>Nhóm chọn / Không chọn vì / Đánh đổi chấp nhận / Ở đâu, bằng chứng</em>; <a href="#5-bảng-tóm-tắt-lựa-chọn">§5</a> tóm tắt</td></tr><tr><td>Ví dụ &quot;chọn stack … vì …&quot;</td><td><a href="#420-máy-chủ-nodejs-22-http-thuần-một-tiến-trình">§4.20</a> (Node.js <code>http</code> thay vì Express), <a href="#44-remote-viết-bằng-javascript-thuần-không-framework-ui">§4.4</a> (không framework UI)</td></tr><tr><td>Ví dụ &quot;chọn công cụ … vì, các giải pháp khác bất lợi …&quot;</td><td><a href="#43-cơ-chế-ghép-es-module--import-map--manifest-json">§4.3</a> (import map thay Module Federation/single-spa), <a href="#422-kiểm-thử-nodetest--puppeteer-core-điều-khiển-trình-duyệt-có-sẵn">§4.22</a> (puppeteer-core thay Playwright)</td></tr><tr><td>Ví dụ &quot;dùng … cho logging vì …, không dùng … vì …&quot;</td><td><a href="#413-báo-lỗi-phía-trình-duyệt-về-__logclient-kèm-mã-lượt">§4.13</a>, <a href="#419-deploy-logjsonl-ghi-mọi-kết-quả">§4.19</a></td></tr><tr><td>REPORT.html</td><td><a href="REPORT.html">REPORT.html</a>, dựng bằng <code>npm run report</code></td></tr><tr><td>Tên tệp nộp</td><td><code>7-Block10-23127045-23127102-23127159-23127183-23127393.zip</code> (xem <a href="SUBMISSION.md">SUBMISSION.md</a>)</td></tr></tbody></table></div>
+<h2 id="2-bài-toán-và-phạm-vi">2. Bài toán và phạm vi</h2>
+<p><strong>ShopLite: một trang, ba đội.</strong> Đội <em>platform</em> giữ shell (header, đăng nhập, bảng route, badge giỏ hàng, design system <code>@shop/ds</code>, manifest, cổng kiểm tra). Đội <em>catalog</em> làm <code>/products</code> (bộ lọc theo loại, phân trang). Đội <em>cart</em> làm <code>/cart</code> và Cart API.</p>
+<p>Trước khi tách, ba đội sửa chung một repo và build một bundle: mỗi lần deploy hay rollback đều gồm mã của cả ba đội, nên catalog sửa xong lỗi bộ lọc vẫn phải chờ chuyến phát hành chung. Mục tiêu là <strong>mỗi đội deploy và rollback phần của mình mà không build lại phần khác</strong>, và <strong>một phần hỏng không kéo cả trang hỏng theo</strong>.</p>
+<p>Phạm vi theo đề thực hành:</p>
+<ul><li>loader R1–R9;
+</li><li>cổng G1–G6;
+</li><li>deploy và rollback bằng manifest;
+</li><li>ba bản sửa do nhóm build (catalog 1.6.1, cart 1.4.1, cart 1.5.1);
+</li><li>assertion cho H0, F1–F8, cùng bảng &quot;Thay đổi nào deploy riêng được&quot;.
+</li></ul>
+<p>Ngoài đề, nhóm thêm:</p>
+<ul><li>deploy shell có cổng S1–S4, để trả lời câu hỏi kết thúc số 8 bằng mã chạy được;
+</li><li>catalog 2.0.0, để đi hết expand → migrate → contract khi đổi contract major;
+</li><li>khóa ghi manifest;
+</li><li>hai ca E1, E2.
+</li></ul>
+<p><strong>Về starter.</strong> Đề làm trên starter của giảng viên. Nhóm không có starter nên dựng lại cùng cấu trúc và cùng tên mã (R1–R9, G1–G6, H0, F1–F8, các version catalog 1.4.0–1.7.0, cart 1.3.0–2.0.0, shell 2.3.0, <code>@shop/ds 3.2.0</code>). Các bản &quot;starter&quot; được tạo từ mã nguồn bằng cờ build (<code>teams/*/releases.json</code>); mã lỗi cố ý chỉ có trong artifact của đúng version đó.</p>
+<h2 id="3-kiến-trúc-tổng-thể">3. Kiến trúc tổng thể</h2>
+<pre><code>Trình duyệt
+  GET /products ─────────────► index.html của BẢN SHELL ĐANG DEPLOY (no-cache)
+                               ├─ import map: &quot;@shop/ds&quot; → /shared/ds/3.2.0/ds.js   (immutable)
+                               ├─ platform.json, routes.json, events.json của bản shell đó
+                               └─ /artifacts/shell/&lt;version&gt;/shell.js, loader.js… (immutable)
+  shell: đọc /manifest.json (no-store) ─► { shell, remotes: { catalog, cart } }
+  loader: kiểm contractMajor + dải @shop/ds ─► import(/artifacts/&lt;remote&gt;/&lt;version&gt;/remote.js) ≤ 3 s
+          ─► mount(&lt;div data-remote=&quot;catalog&quot;&gt;, ctx) ─► unmount() khi rời route
+  remote: gọi /api/catalog, /api/cart (Cart API tự kiểm phiên); phát/nghe &quot;cart:changed&quot; qua ctx.events
+
+Đội phát hành (CLI = pipeline của đội)
+  build ─► remote-meta.json / shell-meta.json (sha256)
+  publish ─► /artifacts/&lt;thành phần&gt;/&lt;version&gt;/ (không bao giờ ghi đè)
+  deploy ─► khóa ─► cổng G1–G6 (remote) | S1–S4 (shell) ─► ghi manifest (nguyên tử) ─► deploy-log.jsonl
+  rollback ─► deploy bản trước, qua cùng cổng</code></pre>
+<div class="table"><table><thead><tr><th>Thành phần</th><th>Đội sở hữu</th><th>Mã</th></tr></thead><tbody><tr><td>Shell: router, header, badge, đăng nhập, <code>ctx</code>, loader</td><td>platform</td><td><code>shell/</code> (version: <code>shell/releases.json</code>)</td></tr><tr><td>Design system <code>@shop/ds</code> (<code>ds-button</code>, <code>ds-badge</code>, token <code>--ds-color-*</code>)</td><td>platform</td><td><code>shared/ds/3.2.0/</code></td></tr><tr><td>Remote catalog</td><td>catalog</td><td><code>teams/catalog/</code></td></tr><tr><td>Remote cart</td><td>cart</td><td><code>teams/cart/</code></td></tr><tr><td>Build, artifact store, cổng, manifest, khóa</td><td>platform (công cụ chung)</td><td><code>lib/</code>, <code>tools/mf.js</code></td></tr><tr><td>Máy chủ thực hành: host shell, artifact store, API, <code>/__faults</code>, <code>/__log</code>, <code>/__reset</code></td><td>(môi trường lab)</td><td><code>server/</code></td></tr></tbody></table></div>
+<h2 id="4-các-lựa-chọn-và-lý-do">4. Các lựa chọn và lý do</h2>
+<h3 id="41-tách-thành-micro-frontend">4.1 Tách thành micro frontend</h3>
+<ul><li><strong>Nhóm chọn:</strong> tách theo miền nghiệp vụ thành shell + hai remote, vì ba đội cần deploy và rollback theo lịch riêng, ranh giới sản phẩm/giỏ hàng đã ổn định, và có đội platform duy trì shell, manifest, cổng.
+</li><li><strong>Không chọn modular monolith</strong> (một ứng dụng, quy tắc import và CODEOWNERS kiểm trong CI, feature flag): cách này giữ được ranh giới mã mà không có lỗi tải lúc chạy, nhưng mỗi lần deploy hay rollback vẫn gồm mã của cả ba đội — đúng thứ ShopLite cần bỏ. Nếu chỉ có một hai đội phát hành cùng nhịp, nhóm sẽ chọn modular monolith.
+</li><li><strong>Đánh đổi chấp nhận:</strong> thêm manifest, contract có version, cổng kiểm tra, test xuyên repo; lỗi ghép mà compiler bắt được khi build chung nay chỉ lộ ra lúc chạy, nên phải có cổng (§4.14) và loader (§4.11).
+</li><li><strong>Bằng chứng:</strong> F8 (deploy rồi rollback catalog, hash shell không đổi ở cả ba tab).
+</li></ul>
+<h3 id="42-phương-pháp-tích-hợp-runtime-composition">4.2 Phương pháp tích hợp: runtime composition</h3>
+<ul><li><strong>Nhóm chọn:</strong> ghép lúc chạy trong trình duyệt, vì người dùng chuyển qua lại catalog ↔ cart nhiều lần, header và badge giữ nguyên, mỗi đội deploy riêng.
+</li><li><strong>Không chọn:</strong>
+<div class="table"><table><thead><tr><th>Phương pháp</th><th>Vì sao không</th></tr></thead><tbody><tr><td>Route-based (mỗi phần một ứng dụng)</td><td>Mỗi lần chuyển giữa catalog và cart là tải lại trang; header và đăng nhập phải đồng bộ giữa các ứng dụng</td></tr><tr><td>Build-time package</td><td>Không deploy riêng được: đổi remote là build lại shell</td></tr><tr><td>Web Components làm cơ chế ghép</td><td>Là cách đóng gói, không giải quyết tải theo version; tên thẻ dùng chung cả trang</td></tr><tr><td>iframe</td><td>Mã của ba đội là mã nội bộ, không cần mức cô lập đó; phải đồng bộ URL giữa khung và trang, kích thước khung, focus, thông điệp; mỗi khung tải một bản design system</td></tr></tbody></table></div>
+</li><li><strong>Đánh đổi chấp nhận:</strong> lỗi JS, CSS và thư viện không tự cô lập; phải có ranh giới lỗi (§4.11), phạm vi CSS (§4.9), một bản thư viện chung (§4.10).
+</li><li><strong>Bằng chứng:</strong> H0 (chuyển trang không tải lại, mỗi entry một request).
+</li></ul>
+<h3 id="43-cơ-chế-ghép-es-module--import-map--manifest-json">4.3 Cơ chế ghép: ES module + import map + manifest JSON</h3>
+<ul><li><strong>Nhóm chọn:</strong> shell <code>import()</code> entry ES module của remote, URL lấy từ <code>manifest.json</code>; thư viện chung giải qua import map do shell chèn vào <code>index.html</code>. Đây là chuẩn của trình duyệt, không cần runtime riêng, và cơ chế nhìn thấy được trực tiếp trong mã nguồn trang và request log.
+</li><li><strong>Không chọn Module Federation</strong> (webpack/rspack): gắn chặt với một bundler và cấu hình shared scope; cả ba đội phải dùng cùng bundler. <strong>Không chọn single-spa</strong>: thêm một framework điều phối vòng đời, trong khi vòng đời cần chỉ là <code>mount</code>/<code>unmount</code>. <strong>Không chọn SystemJS</strong>: là polyfill cho thứ trình duyệt hiện đại đã hỗ trợ sẵn.
+</li><li><strong>Đánh đổi chấp nhận:</strong> tự viết loader (timeout, mã lượt, fallback); không có tối ưu chia chunk của bundler.
+</li><li><strong>Ở đâu:</strong> <code>server/server.js</code> (<code>renderShell</code> chèn import map), <code>shell/loader.js</code>.
+</li></ul>
+<h3 id="44-remote-viết-bằng-javascript-thuần-không-framework-ui">4.4 Remote viết bằng JavaScript thuần, không framework UI</h3>
+<ul><li><strong>Nhóm chọn:</strong> remote là ES module thuần, dựng HTML bằng template string, dùng custom element <code>ds-button</code>, <code>ds-badge</code> của <code>@shop/ds</code>. Giữ trọng tâm vào việc ghép, contract và deploy; artifact nhỏ (≈ 5–8 KB) và đọc được trực tiếp khi chấm.
+</li><li><strong>Không chọn React/Vue dùng chung <code>ui-runtime</code></strong> như starter: thêm một thư viện chia sẻ phải thống nhất một bản (cùng loại vấn đề với <code>@shop/ds</code>, đã được thể hiện ở F5) mà không thêm điều gì mới cho bài; đòi hỏi bundler/JSX.
+</li><li><strong>Đánh đổi chấp nhận:</strong> tự escape HTML (<code>esc()</code> trong mỗi remote và shell); giao diện phức tạp hơn sẽ tốn công hơn so với có framework.
+</li></ul>
+<h3 id="45-contract-mountunmount-ctx-đóng-băng-version-majorminor-viết-thành-kiểu-typescript">4.5 Contract: <code>mount</code>/<code>unmount</code>, <code>ctx</code> đóng băng, version <code>major.minor</code>, viết thành kiểu TypeScript</h3>
+<ul><li><strong>Nhóm chọn:</strong> remote export <code>contract</code> và <code>mount(el, ctx)</code>, <code>mount</code> trả <code>{ unmount }</code> (có thể async). <code>ctx</code> là object đóng băng do shell cấp: <code>route</code>, <code>navigate</code> (major 1) hoặc <code>router.push</code> (major 2), <code>user</code>, <code>events</code>, <code>apiBase</code>, <code>signal</code>. Version <code>major.minor</code>: thêm thông tin tùy chọn thì tăng minor, đổi tên hay bỏ thì tăng major. Contract viết thành kiểu ở <code>shell/contract.d.ts</code> (như starter viết bằng TypeScript); mô tả bằng lời ở <code>docs/CONTRACT.md</code>.
+</li><li><strong>Không chọn</strong> để remote đọc biến toàn cục của shell (<code>window.shell…</code>): không kiểm được version, không đổi được mà không làm vỡ remote. <strong>Không chọn</strong> semver đủ ba số cho contract: patch không có nghĩa với một giao diện.
+</li><li><strong>Đánh đổi chấp nhận:</strong> mã chạy là JavaScript nên kiểu không được kiểm lúc build; bù lại loader kiểm hình dạng module lúc chạy (R5) và test E2 chứng minh.
+</li><li><strong>Bằng chứng:</strong> F4, E1 (đổi <code>navigate</code> → <code>router.push</code> là đổi major), E2 (R5 <code>INVALID_MODULE</code>).
+</li></ul>
+<h3 id="46-route-chỉ-shell-đổi-url-bộ-lọc-nằm-trong-url">4.6 Route: chỉ shell đổi URL, bộ lọc nằm trong URL</h3>
+<ul><li><strong>Nhóm chọn:</strong> bảng route và chủ của từng route ở <code>shell/routes.json</code>; remote đổi trang bằng <code>ctx.navigate</code>/<code>ctx.router.push</code>; bộ lọc của catalog nằm trong query (<code>?category=tea&amp;page=2</code>).
+</li><li><strong>Không chọn</strong> router riêng trong mỗi remote: URL và nội dung lệch nhau, nút Back hỏng. <strong>Không chọn</strong> giữ bộ lọc trong bộ nhớ của remote: mất khi unmount, Back không giữ được.
+</li><li><strong>Đánh đổi chấp nhận:</strong> đổi bộ lọc là một lần gắn lại catalog (module đã cache nên không có request mới — H0 đo được mỗi entry 1 request).
+</li><li><strong>Bằng chứng:</strong> H0 (Back giữ URL và bộ lọc), F7 (back/forward đúng URL và nội dung), G5/S4.
+</li></ul>
+<h3 id="47-đăng-nhập-phiên-là-cookie-httponly-remote-chỉ-đọc-ctxuser">4.7 Đăng nhập: phiên là cookie HttpOnly, remote chỉ đọc <code>ctx.user</code></h3>
+<ul><li><strong>Nhóm chọn:</strong> shell gọi <code>/api/auth/login</code>; server đặt cookie <code>sid</code> <code>HttpOnly; SameSite=Lax</code>. Remote chỉ đọc <code>ctx.user</code>; Cart API tự kiểm phiên ở server. Đổi người dùng thì shell gắn lại phần đang hiển thị và dọn thông báo tạm.
+</li><li><strong>Không chọn</strong> JWT trong <code>localStorage</code> hay truyền token cho remote: token rải khắp các đội, JavaScript đọc được (rủi ro XSS), đăng xuất không đồng bộ. Block 5–6 đã dùng OAuth2/JWT cho server-to-server; ở đây là trình duyệt cùng origin nên cookie phiên đơn giản và an toàn hơn.
+</li><li><strong>Đánh đổi chấp nhận:</strong> cookie chưa có cờ <code>Secure</code> vì lab chạy http trên loopback (triển khai thật phải bật, §7.8).
+</li><li><strong>Bằng chứng:</strong> F7 (đăng xuất ở /cart không còn dữ liệu u1; u2 thấy giỏ của u2).
+</li></ul>
+<h3 id="48-dữ-liệu-chung-cart-api--thông-báo-giỏ-đã-đổi-không-kèm-dữ-liệu">4.8 Dữ liệu chung: Cart API + thông báo &quot;giỏ đã đổi&quot; không kèm dữ liệu</h3>
+<ul><li><strong>Nhóm chọn:</strong> dữ liệu giỏ chỉ nằm ở Cart API. Catalog thêm hàng bằng <code>POST /api/cart/items</code> rồi <code>emit('cart:changed')</code>; badge của shell và trang giỏ nghe thông báo và <strong>tự hỏi lại Cart API</strong>.
+</li><li><strong>Không chọn</strong> store toàn cục (Redux dùng chung) hay thông báo kèm danh sách sản phẩm: phần nào chưa gắn sẽ bỏ lỡ thông báo và giữ dữ liệu cũ; các đội bị buộc vào cấu trúc dữ liệu của nhau.
+</li><li><strong>Đánh đổi chấp nhận:</strong> mỗi thông báo kéo theo một request tới Cart API.
+</li><li><strong>Ở đâu:</strong> <code>shell/events.json</code>, <code>shell/bus.js</code>, <code>teams/cart/src/remote.js</code>.
+</li></ul>
+<h3 id="49-css-phạm-vi-data-remote-remote-tự-gỡ-style-cổng-g6">4.9 CSS: phạm vi <code>[data-remote]</code>, remote tự gỡ <code>&lt;style&gt;</code>, cổng G6</h3>
+<ul><li><strong>Nhóm chọn:</strong> mọi selector của remote bắt đầu bằng <code>[data-remote=&quot;&lt;tên&gt;&quot;]</code>; remote gắn <code>&lt;style&gt;</code> khi mount và gỡ khi unmount; cổng G6 dùng parser kiểm từng selector (kể cả trong <code>@media</code>) và chặn <code>:root</code>, <code>.btn</code>, <code>h2</code>…
+</li><li><strong>Không chọn Shadow DOM:</strong> cô lập mạnh hơn nhưng khó với font, form, portal/modal, và biến màu vẫn đi xuyên qua. <strong>Không chọn</strong> chỉ quy ước tiền tố class (BEM): không kiểm tự động được, và không chặn được <code>:root</code>. <strong>Không chọn CSS Modules:</strong> cần bundler.
+</li><li><strong>Đánh đổi chấp nhận:</strong> CSS vẫn chung một trang; phạm vi dựa trên cổng + quy ước, không phải cô lập cứng. Biến CSS đổi trong <code>[data-remote=&quot;catalog&quot;]</code> chỉ có tác dụng trong vùng catalog (bản 1.6.1).
+</li><li><strong>Bằng chứng:</strong> F6 (1.6.0 làm nút giỏ của shell 16px → 32px, nền → #c00; 1.6.1 ba lần đo giống hệt, 0 <code>&lt;style&gt;</code> sau unmount).
+</li></ul>
+<h3 id="410-thư-viện-dùng-chung-chỉ-shopds-qua-import-map-của-shell">4.10 Thư viện dùng chung: chỉ <code>@shop/ds</code>, qua import map của shell</h3>
+<ul><li><strong>Nhóm chọn:</strong> chỉ chia sẻ thư viện giữ trạng thái chung của trang. <code>@shop/ds</code> đăng ký tên thẻ <code>ds-button</code> cho cả trang, nên phải đúng một bản. Remote không đóng gói, chỉ khai dải cần (<code>^3.0.0</code>); shell cung cấp bản cụ thể (3.2.0).
+</li><li><strong>Không chọn</strong> chia sẻ mọi thư viện: mỗi lần nâng một thư viện, kể cả thư viện chỉ một remote dùng, thành một lần deploy shell. <strong>Không chọn</strong> để remote tự đóng gói <code>ds</code>: hai bản cùng <code>define</code> → <code>NotSupportedError</code>.
+</li><li><strong>Đánh đổi chấp nhận:</strong> remote cần <code>@shop/ds</code> 4.0 phải chờ shell cung cấp trước.
+</li><li><strong>Bằng chứng:</strong> F5 (1.4.0 bị G4 chặn; sửa tay thì <code>NotSupportedError</code>; bản 1.4.1 chỉ 1 request tới <code>ds.js</code>).
+</li></ul>
+<h3 id="411-loader-một-hạn-chót-3-s-mã-lượt-gắn-với-route-bỏ-kết-quả-muộn">4.11 Loader: một hạn chót 3 s, mã lượt gắn với route, bỏ kết quả muộn</h3>
+<ul><li><strong>Nhóm chọn:</strong> một hạn chót chung cho <code>import()</code> và <code>mount()</code> (3 000 ms, giả định của ShopLite). Mỗi lần đổi route là một <strong>lượt</strong> có mã riêng (<code>L3</code>…). Kết quả về khi lượt đã quá hạn hoặc người dùng đã rời route thì không gắn, chỉ ghi <code>LATE_IGNORED</code>. Chờ <code>unmount</code> của remote cũ xong mới gắn remote mới (R7). Thử lại thì đọc lại manifest với <code>no-store</code> (R1).
+</li><li><strong>Không chọn</strong> hủy lần tải bằng AbortController: trình duyệt không hủy được <code>import()</code> đang chạy; quá hạn chỉ là shell ngừng chờ. <strong>Không chọn</strong> chờ vô hạn: vùng remote trống mãi. <strong>Không chọn</strong> thêm query ngẫu nhiên khi thử lại: đo được Edge 158/Chrome hiện tại tự gửi lại request sau lỗi (F1: 404 → 200 cùng URL), nên giữ URL sạch để cache <code>immutable</code> có tác dụng.
+</li><li><strong>Đánh đổi chấp nhận:</strong> băng thông của lần tải bị bỏ vẫn tốn; 3 giây quá ngắn với mạng chậm, quá dài với người dùng — là tham số cần chỉnh theo số đo thật.
+</li><li><strong>Bằng chứng:</strong> F1, F2 (timeline), F3, E2 (R7: unmount 600 ms xong rồi mới mount).
+</li></ul>
+<h3 id="412-fallback-nằm-trong-vùng-của-remote">4.12 Fallback nằm trong vùng của remote</h3>
+<ul><li><strong>Nhóm chọn:</strong> khi lỗi, loader thay phần tử gốc <code>[data-remote]</code> bằng phần tử mới chỉ chứa fallback (mã lỗi, mã lượt, nút Thử lại). Phần tử cũ bị tách khỏi trang, nên remote có ghi muộn vào đó cũng không hiện ra; phần DOM vẽ dở biến mất (R6).
+</li><li><strong>Không chọn</strong> trang lỗi chung: header, đăng nhập và remote còn lại không phụ thuộc remote đang lỗi.
+</li><li><strong>Bằng chứng:</strong> F3 (phần tử gốc chỉ còn 1 phần tử con là fallback), F1, F4, F5.
+</li></ul>
+<h3 id="413-báo-lỗi-phía-trình-duyệt-về-__logclient-kèm-mã-lượt">4.13 Báo lỗi phía trình duyệt về <code>/__log/client</code>, kèm mã lượt</h3>
+<ul><li><strong>Nhóm chọn:</strong> loader <code>POST /__log/client</code> mỗi lỗi (mã, remote, version, mã lượt, route, manifest rev, bản shell); mã lượt cũng hiện trên fallback để người dùng đọc cho đội vận hành.
+</li><li><strong>Không chọn</strong> chỉ ghi console: đội vận hành không thấy. <strong>Không chọn</strong> Sentry hay ELK: ngoài phạm vi lab; endpoint JSON này là thứ sẽ được chuyển tiếp sang hệ thống log thật.
+</li><li><strong>Bằng chứng:</strong> F1 (đúng 1 bản ghi, cùng mã lượt với fallback), F2 (<code>LATE_IGNORED</code>), F3, E2.
+</li></ul>
+<h3 id="414-cổng-kiểm-tra-chạy-lúc-deploy-g1g6-cho-remote-s1s4-cho-shell">4.14 Cổng kiểm tra chạy lúc deploy: G1–G6 cho remote, S1–S4 cho shell</h3>
+<ul><li><strong>Nhóm chọn:</strong> cổng chạy <strong>trước khi ghi manifest</strong>, kể cả khi rollback; đọc thông tin build (<code>remote-meta.json</code>, <code>shell-meta.json</code>) và bản shell đang phục vụ. Artifact store chứa cả bản lỗi (như starter), nên publish không chặn; chỉ deploy mới chặn.
+</li><li><strong>Không chọn</strong> chỉ kiểm lúc build: không biết shell nào đang phục vụ. <strong>Không chọn</strong> chỉ dựa vào loader: lỗi lộ ra trên trình duyệt người dùng. Nhóm làm <strong>cả hai lớp</strong>: loader vẫn kiểm lại contract trước <code>import()</code> vì manifest có thể bị sửa tay (F4).
+</li><li><strong>Đánh đổi chấp nhận:</strong> cổng chỉ thấy lỗi đọc được từ thông tin build: catalog 1.5.0 (F3) và cart 1.5.0 (F7) đều qua cổng.
+</li></ul>
+<h3 id="415-artifact-store-bất-biến-theo-version-có-digest">4.15 Artifact store bất biến theo version, có digest</h3>
+<ul><li><strong>Nhóm chọn:</strong> <code>/artifacts/&lt;thành phần&gt;/&lt;version&gt;/</code> chỉ có một nội dung. Publish lại giống hệt thì không làm gì; khác một byte là <code>E_IMMUTABLE</code> (exit 3). Build tái lập được (không nhét thời gian). Cache <code>public, max-age=31536000, immutable</code>.
+</li><li><strong>Không chọn</strong> ghi đè &quot;latest&quot;: tab đang mở và CDN có thể giữ hai nội dung khác nhau cùng một URL; rollback không có gì để trỏ về.
+</li><li><strong>Bằng chứng:</strong> unit test 16; G1 so cả digest lúc publish (§9.1).
+</li></ul>
+<h3 id="416-manifest-một-tệp-json-ghi-nguyên-tử-có-khóa">4.16 Manifest: một tệp JSON, ghi nguyên tử, có khóa</h3>
+<ul><li><strong>Nhóm chọn:</strong> <code>manifest.json</code> ghi bản shell và version từng remote. Ghi bằng tệp tạm rồi rename (người đọc thấy bản cũ hoặc bản mới, không thấy nửa vời). Mọi lệnh đổi manifest chạy trong khóa (tệp tạo bằng cờ <code>wx</code>).
+</li><li><strong>Không chọn</strong> CSDL hay dịch vụ cấu hình (Consul, LaunchDarkly): thêm hạ tầng; một tệp JSON đặt sau CDN với <code>no-cache</code> là đủ cho bài toán này. <strong>Không chọn</strong> sửa trực tiếp <code>index.html</code>: deploy remote sẽ thành deploy shell.
+</li><li><strong>Đánh đổi chấp nhận:</strong> khóa theo tệp chỉ đúng trên một máy (lab); triển khai thật dùng ghi có điều kiện của object storage (§7.8).
+</li><li><strong>Bằng chứng:</strong> unit test 18–19 (không khóa mất 1 deploy, có khóa đủ 2).
+</li></ul>
+<h3 id="417-shell-cũng-là-artifact-có-version-deploy-qua-manifest">4.17 Shell cũng là artifact có version, deploy qua manifest</h3>
+<ul><li><strong>Nhóm chọn:</strong> shell được build thành <code>/artifacts/shell/&lt;version&gt;/</code> (bất biến), <code>index.html</code> tham chiếu tệp của bản shell đang deploy. Deploy shell qua cổng S1–S4: shell mới phải hỗ trợ contract major và thư viện của <strong>mọi</strong> remote trong manifest, và bảng route mới vẫn giao đúng route.
+</li><li><strong>Không chọn</strong> để shell là tệp tĩnh ghi đè: không trả lời được câu hỏi 8 (shell bỏ major 1 khi catalog còn dùng); không rollback shell được; tab đang mở có thể nhận nửa cũ nửa mới.
+</li><li><strong>Bằng chứng:</strong> E1 (§7.5).
+</li></ul>
+<h3 id="418-rollback--deploy-bản-trước-qua-cùng-cổng">4.18 Rollback = deploy bản trước, qua cùng cổng</h3>
+<ul><li><strong>Nhóm chọn:</strong> bản trước lấy từ <code>deploy-log</code>: lần gần nhất đưa thành phần lên version hiện tại (bằng deploy hoặc sửa tay), bỏ qua các lần rollback để rollback hai lần không nhảy qua lại. Không build lại; bản lỗi vẫn ở lại store để điều tra.
+</li><li><strong>Không chọn</strong> khôi phục bản sao manifest cũ: sẽ lùi luôn thay đổi của đội khác đã deploy sau đó.
+</li><li><strong>Bằng chứng:</strong> F8, E1 (rollback cart bị G2 chặn khi shell đã bỏ major 1), unit test 11–13.
+</li></ul>
+<h3 id="419-deploy-logjsonl-ghi-mọi-kết-quả">4.19 <code>deploy-log.jsonl</code> ghi mọi kết quả</h3>
+<ul><li><strong>Nhóm chọn:</strong> một dòng JSON cho mỗi lần <code>init</code>, <code>deploy</code>, <code>rollback</code>, <code>manual-edit</code>, với kết quả <code>ok</code>, <code>rejected</code> (kèm cổng nào chặn), <code>noop</code>, <code>unchecked</code>, và revision manifest.
+</li><li><strong>Không chọn</strong> chỉ ghi lần thành công: đề yêu cầu &quot;log có dòng từ chối&quot; (F4); không có thì không biết ai đã thử deploy gì. <strong>Không chọn</strong> CSDL: append-only JSONL đủ và đọc được bằng mắt.
+</li><li><strong>Bằng chứng:</strong> <a href="evidence/F4/deploy-log.jsonl">F4/deploy-log.jsonl</a>, <a href="evidence/F8/deploy-log.jsonl">F8/deploy-log.jsonl</a>.
+</li></ul>
+<h3 id="420-máy-chủ-nodejs-22-http-thuần-một-tiến-trình">4.20 Máy chủ: Node.js 22 <code>http</code> thuần, một tiến trình</h3>
+<ul><li><strong>Nhóm chọn:</strong> một tiến trình Node đóng 4 vai: host của shell, artifact store, API của các đội, route thực hành <code>/__faults</code>, <code>/__log</code>, <code>/__reset</code> (chỉ nghe loopback). Không phụ thuộc thư viện nào lúc chạy (<code>dependencies</code> rỗng).
+</li><li><strong>Không chọn Express 5</strong> (đã dùng ở các tuần trước): ở đây chỉ có ít route, cần kiểm soát chính xác header cache và thời điểm response (request log đo <code>startMs</code>/<code>endMs</code>), nên <code>http</code> thuần rõ hơn. <strong>Không chọn</strong> tách nhiều service + nginx: đúng hơn với thực tế nhưng không thêm gì cho các ca của đề.
+</li><li><strong>Đánh đổi chấp nhận:</strong> tự viết phân tuyến và đọc body; API của ba đội chung một tiến trình (thực tế mỗi đội một service).
+</li></ul>
+<h3 id="421-build-script-tự-viết-cờ-build-tái-lập-được">4.21 Build: script tự viết, cờ build, tái lập được</h3>
+<ul><li><strong>Nhóm chọn:</strong> <code>lib/build.js</code> ghép mã nguồn với cờ của từng version (<code>/*#if cờ*/ … /*#endif*/</code>), nhúng CSS, ghi <code>remote-meta.json</code> gồm sha256 từng tệp. Cùng version luôn ra cùng byte.
+</li><li><strong>Không chọn</strong> Vite/webpack/Rollup: remote không cần bundle (ES module thuần), và bundler làm khó thấy &quot;đóng gói nhầm thư viện&quot; — mà F5 cần dựng đúng lỗi đó (cờ <code>bundleShared</code>).
+</li><li><strong>Đánh đổi chấp nhận:</strong> không minify, không tách chunk.
+</li></ul>
+<h3 id="422-kiểm-thử-nodetest--puppeteer-core-điều-khiển-trình-duyệt-có-sẵn">4.22 Kiểm thử: <code>node:test</code> + puppeteer-core điều khiển trình duyệt có sẵn</h3>
+<ul><li><strong>Nhóm chọn:</strong> unit test bằng <code>node:test</code> (có sẵn trong Node 22); lab e2e bằng <code>puppeteer-core</code> điều khiển Edge/Chrome đã cài trên máy, đi đúng các bước của từng ca và ghi bằng chứng ra <code>evidence/&lt;ca&gt;/</code>.
+</li><li><strong>Không chọn Playwright/Cypress:</strong> tải thêm trình duyệt riêng (vài trăm MB). <strong>Không chọn Jest/Vitest:</strong> thêm phụ thuộc mà <code>node:test</code> đã đủ.
+</li><li><strong>Đánh đổi chấp nhận:</strong> cần Edge hoặc Chrome trên máy chạy lab (README ghi cách đặt <code>BROWSER_PATH</code>).
+</li><li><strong>Bằng chứng:</strong> <a href="evidence/test-output.txt">test-output.txt</a>, <a href="evidence/cases-output.txt">cases-output.txt</a>.
+</li></ul>
+<h3 id="423-triển-khai-node--npm-không-docker">4.23 Triển khai: Node + npm, không Docker</h3>
+<ul><li><strong>Nhóm chọn:</strong> chạy bằng <code>npm ci</code>, <code>npm run setup</code>, <code>npm start</code>. Hệ thống chỉ có một tiến trình Node, không CSDL hay broker; phiên bản khóa bằng <code>package-lock.json</code> và <code>&quot;engines&quot;: { &quot;node&quot;: &quot;&gt;=22&quot; }</code>.
+</li><li><strong>Không chọn Docker Compose</strong> như tuần 8: tuần 8 cần PostgreSQL và RabbitMQ; tuần này không có dịch vụ ngoài, Docker chỉ thêm một lớp mà không thêm tính tái lập. Lab e2e còn cần trình duyệt trên máy chủ thật.
+</li><li><strong>Đánh đổi chấp nhận:</strong> người chấm cần Node 22 trên máy. Triển khai thật ánh xạ sang CDN + object storage + CI ở §7.8.
+</li></ul>
+<h2 id="5-bảng-tóm-tắt-lựa-chọn">5. Bảng tóm tắt lựa chọn</h2>
+<div class="table"><table><thead><tr><th>#</th><th>Vấn đề</th><th>Nhóm chọn</th><th>Không chọn</th></tr></thead><tbody><tr><td>4.1</td><td>Có tách không</td><td>Micro frontend theo miền</td><td>Modular monolith (khi 1–2 đội cùng nhịp)</td></tr><tr><td>4.2</td><td>Tích hợp</td><td>Runtime composition</td><td>Route-based, build-time, iframe</td></tr><tr><td>4.3</td><td>Cơ chế ghép</td><td>ES module + import map + manifest</td><td>Module Federation, single-spa, SystemJS</td></tr><tr><td>4.4</td><td>UI trong remote</td><td>JavaScript thuần + custom element</td><td>React/Vue dùng chung ui-runtime</td></tr><tr><td>4.5</td><td>Contract</td><td><code>mount</code>/<code>unmount</code>, <code>ctx</code>, <code>major.minor</code>, <code>contract.d.ts</code></td><td>Biến toàn cục, semver 3 số</td></tr><tr><td>4.6</td><td>Route</td><td>Shell giữ URL, bộ lọc trong URL</td><td>Router riêng mỗi remote</td></tr><tr><td>4.7</td><td>Đăng nhập</td><td>Cookie HttpOnly, <code>ctx.user</code></td><td>JWT trong localStorage</td></tr><tr><td>4.8</td><td>Dữ liệu chung</td><td>Cart API + &quot;đã đổi&quot; không dữ liệu</td><td>Store toàn cục, thông báo kèm dữ liệu</td></tr><tr><td>4.9</td><td>CSS</td><td><code>[data-remote]</code> + G6 + gỡ <code>&lt;style&gt;</code></td><td>Shadow DOM, BEM, CSS Modules</td></tr><tr><td>4.10</td><td>Thư viện chung</td><td>Chỉ <code>@shop/ds</code>, qua import map</td><td>Chia sẻ mọi thư viện; remote tự đóng gói ds</td></tr><tr><td>4.11</td><td>Loader</td><td>Hạn chót 3 s, mã lượt, <code>LATE_IGNORED</code></td><td>Hủy import, chờ vô hạn, query ngẫu nhiên</td></tr><tr><td>4.12</td><td>Fallback</td><td>Trong vùng remote</td><td>Trang lỗi chung</td></tr><tr><td>4.13</td><td>Báo lỗi client</td><td><code>/__log/client</code> + mã lượt</td><td>Chỉ console</td></tr><tr><td>4.14</td><td>Cổng</td><td>Lúc deploy, G1–G6 + S1–S4, loader kiểm lại</td><td>Chỉ lúc build; chỉ loader</td></tr><tr><td>4.15</td><td>Artifact</td><td>Bất biến theo version, digest</td><td>Ghi đè &quot;latest&quot;</td></tr><tr><td>4.16</td><td>Manifest</td><td>Tệp JSON, ghi nguyên tử, khóa</td><td>CSDL, dịch vụ cấu hình, sửa index.html</td></tr><tr><td>4.17</td><td>Shell</td><td>Artifact có version, deploy qua S1–S4</td><td>Tệp tĩnh ghi đè</td></tr><tr><td>4.18</td><td>Rollback</td><td>Deploy bản trước qua cùng cổng</td><td>Khôi phục bản sao manifest</td></tr><tr><td>4.19</td><td>Nhật ký deploy</td><td>JSONL mọi kết quả</td><td>Chỉ lần thành công</td></tr><tr><td>4.20</td><td>Máy chủ</td><td>Node <code>http</code> thuần</td><td>Express 5, nhiều service + nginx</td></tr><tr><td>4.21</td><td>Build</td><td>Script tự viết, tái lập</td><td>Vite/webpack</td></tr><tr><td>4.22</td><td>Kiểm thử</td><td><code>node:test</code> + puppeteer-core</td><td>Playwright, Cypress, Jest</td></tr><tr><td>4.23</td><td>Triển khai</td><td>Node + npm</td><td>Docker Compose</td></tr></tbody></table></div>
+<h2 id="6-r1r9-g1g6-s1s4-ở-đâu-trong-code-kiểm-bằng-ca-nào">6. R1–R9, G1–G6, S1–S4: ở đâu trong code, kiểm bằng ca nào</h2>
+<div class="table"><table><thead><tr><th>Mã</th><th>Yêu cầu</th><th>Ở đâu</th><th>Ca</th></tr></thead><tbody><tr><td>R1</td><td>Đọc manifest lúc khởi động và khi Thử lại, <code>no-store</code></td><td><code>shell/shell.js:52</code>, <code>shell/loader.js:81</code></td><td>F1 (manifest +1 khi thử lại)</td></tr><tr><td>R2</td><td>Kiểm <code>contractMajor</code> trước <code>import()</code> → <code>INCOMPATIBLE</code></td><td><code>shell/loader.js:111</code></td><td>F4 (0 request tới entry 2.0.0)</td></tr><tr><td>R3</td><td>Chờ tối đa 3 giây → <code>TIMEOUT</code></td><td><code>shell/loader.js:28</code></td><td>F2</td></tr><tr><td>R4</td><td>Mã lượt gắn với route; bỏ kết quả muộn → <code>LATE_IGNORED</code></td><td><code>shell/loader.js:59</code>, <code>:137</code>, <code>:207</code></td><td>F2</td></tr><tr><td>R5</td><td>Import bị từ chối → <code>LOAD_FAILED</code>; sai hình dạng → <code>INVALID_MODULE</code></td><td><code>shell/loader.js:135</code>, <code>:139</code></td><td>F1, F5, E2</td></tr><tr><td>R6</td><td><code>mount</code> trong try/catch, xóa DOM vẽ dở → <code>MOUNT_ERROR</code></td><td><code>shell/loader.js:145</code>, <code>:178</code></td><td>F3</td></tr><tr><td>R7</td><td>Chờ <code>unmount</code> cũ xong mới mount mới</td><td><code>shell/loader.js:77</code></td><td>E2 (unmount 600 ms)</td></tr><tr><td>R8–R9</td><td>Fallback có mã và nút thử lại; gửi <code>/__log/client</code></td><td><code>shell/loader.js:248</code>, <code>:185</code></td><td>F1, F3</td></tr><tr><td>G1</td><td>Artifact + <code>remote-meta.json</code> có đủ, sha256 khớp, digest khớp lúc publish</td><td><code>lib/gate.js:15</code>, <code>:46</code></td><td>unit test 5, 6</td></tr><tr><td>G2</td><td><code>contractMajor</code> thuộc danh sách shell hỗ trợ</td><td><code>lib/gate.js:54</code></td><td>F4, E1</td></tr><tr><td>G3</td><td>Thư viện shell cung cấp thỏa dải remote cần</td><td><code>lib/gate.js:63</code></td><td>unit test 7</td></tr><tr><td>G4</td><td>Không đóng gói thư viện shell chia sẻ</td><td><code>lib/gate.js:75</code></td><td>F5</td></tr><tr><td>G5</td><td>Route khớp bảng sở hữu route</td><td><code>lib/gate.js:90</code></td><td>unit test 8</td></tr><tr><td>G6</td><td>CSS nằm trong <code>[data-remote]</code></td><td><code>lib/gate.js:99</code></td><td>F6</td></tr><tr><td>S1–S4</td><td>Deploy shell: artifact nguyên vẹn; hỗ trợ major, thư viện, route của mọi remote</td><td><code>lib/gate.js:118</code></td><td>E1, unit test 14, 15</td></tr><tr><td>Hủy listener trong <code>unmount</code></td><td>cart 1.5.1</td><td><code>teams/cart/src/remote.js:75</code></td><td>F7</td></tr></tbody></table></div>
+<h2 id="7-deploy-và-rollback">7. Deploy và rollback</h2>
+<h3 id="71-một-đội-phát-hành-thế-nào">7.1 Một đội phát hành thế nào</h3>
+<pre><code>npm run mf -- release catalog 1.6.1     # build từ mã nguồn → publish vào artifact store
+npm run mf -- deploy catalog 1.6.1      # khóa → cổng G1–G6 → ghi manifest → deploy-log
+                                         # người dùng nhận bản mới ở lần tải trang sau
+npm run mf -- rollback catalog          # deploy lại bản trước, qua cùng cổng</code></pre>
+<p>Deploy <strong>không</strong> build lại, <strong>không</strong> đụng shell hay remote kia, <strong>không</strong> restart máy chủ. Lệnh thoát mã <code>2</code> khi cổng từ chối, <code>3</code> khi cố ghi đè artifact — dùng được trực tiếp trong CI.</p>
+<h3 id="72-một-lần-deploy-đi-qua-những-bước-nào">7.2 Một lần deploy đi qua những bước nào</h3>
+<ol><li><strong>Khóa</strong> (<code>lib/lock.js</code>): chỉ một lệnh được đổi manifest tại một thời điểm.
+</li><li><strong>Đọc manifest</strong> hiện tại và bản shell đang phục vụ.
+</li><li><strong>No-op</strong> nếu đã chạy đúng version đó: không ghi, không tăng revision, log <code>noop</code>.
+</li><li><strong>Cổng</strong>: G1–G6 (remote) hoặc S1–S4 (shell). Trượt một điều kiện thì log <code>rejected</code> kèm điều kiện, manifest giữ nguyên.
+</li><li><strong>Ghi manifest nguyên tử</strong> (tệp tạm + rename), tăng revision; log <code>ok</code>.
+</li><li><strong>Mở khóa.</strong>
+</li></ol>
+<h3 id="73-cache-vì-sao-deploy-có-hiệu-lực-ngay-ở-lần-tải-sau">7.3 Cache: vì sao deploy có hiệu lực ngay ở lần tải sau</h3>
+<div class="table"><table><thead><tr><th>Tài nguyên</th><th><code>Cache-Control</code></th><th>Lý do</th></tr></thead><tbody><tr><td><code>/artifacts/&lt;thành phần&gt;/&lt;version&gt;/…</code> (shell và remote)</td><td><code>public, max-age=31536000, immutable</code></td><td>Không bao giờ ghi đè, nên cache vĩnh viễn an toàn</td></tr><tr><td><code>/shared/ds/&lt;version&gt;/…</code></td><td><code>public, max-age=31536000, immutable</code></td><td>Có version trong URL</td></tr><tr><td><code>/manifest.json</code></td><td><code>no-cache</code>; shell còn đọc bằng <code>cache: &quot;no-store&quot;</code></td><td>Đổi manifest là deploy</td></tr><tr><td><code>index.html</code> (<code>/</code>, <code>/products</code>, <code>/cart</code>)</td><td><code>no-cache</code></td><td>Trỏ tới bản shell đang deploy</td></tr></tbody></table></div>
+<h3 id="74-rollback-và-tab-đang-mở">7.4 Rollback và tab đang mở</h3>
+<ul><li>Rollback trỏ manifest về bản cũ; <strong>chỉ ảnh hưởng lần tải trang sau</strong>. F8 đo được tab B mở sau deploy vẫn chạy 1.7.0 sau khi rollback cho tới khi tải lại; tab C mở sau rollback chạy 1.4.0; hash shell <code>7173a6334692</code> giống nhau ở cả ba tab.
+</li><li>Cổng chạy lại khi rollback: nếu shell đã bỏ major của bản cũ thì rollback bị từ chối (E1).
+</li></ul>
+<h3 id="75-khi-nào-shell-phải-deploy-trước-đổi-contract-major-e1">7.5 Khi nào shell phải deploy trước: đổi contract major (E1)</h3>
+<p>Đổi tên <code>ctx.navigate</code> → <code>ctx.router.push</code> là thay đổi không tương thích, tức major 2. Chuỗi trong E1, từng bước kèm kết quả cổng:</p>
+<div class="table"><table><thead><tr><th>Bước</th><th>Lệnh</th><th>Kết quả</th></tr></thead><tbody><tr><td>Thử remote trước</td><td><code>deploy cart 2.0.0</code></td><td><strong>Bị chặn G2</strong>: shell 2.3.0 chỉ hỗ trợ major 1</td></tr><tr><td>Thử bỏ major cũ ngay</td><td><code>deploy shell 2.6.0</code></td><td><strong>Bị chặn S2</strong>: catalog 1.4.0 và cart 1.3.0 còn dùng major 1 (câu hỏi 8)</td></tr><tr><td><strong>Expand</strong></td><td><code>deploy shell 2.5.0</code> (major 1 và 2)</td><td>Qua; remote cũ vẫn chạy; mã bản build shell đổi</td></tr><tr><td>Remote mới</td><td><code>deploy cart 2.0.0</code></td><td>Qua; cart chạy, bấm link trong cart → <code>router.push</code> → /products</td></tr><tr><td>Thử bỏ major cũ lần 2</td><td><code>deploy shell 2.6.0</code></td><td><strong>Bị chặn S2</strong>: còn catalog 1.4.0</td></tr><tr><td><strong>Migrate</strong></td><td><code>deploy catalog 2.0.0</code></td><td>Qua</td></tr><tr><td><strong>Contract</strong></td><td><code>deploy shell 2.6.0</code> (chỉ major 2)</td><td>Qua</td></tr><tr><td>Thử lui</td><td><code>rollback cart</code> (về 1.3.0)</td><td><strong>Bị chặn G2</strong>: shell 2.6.0 đã bỏ major 1</td></tr><tr><td>Lui đúng thứ tự</td><td><code>rollback shell</code> rồi <code>rollback cart</code></td><td>Qua cả hai</td></tr></tbody></table></div>
+<p>Tab mở từ đầu (shell 2.3.0) không tải lại thì vẫn chạy shell cũ và vẫn dùng được.</p>
+<h3 id="76-thay-đổi-nào-deploy-riêng-được">7.6 Thay đổi nào deploy riêng được</h3>
+<p>Bảng nộp theo đề ở <a href="docs/DEPLOY-RIENG.md">docs/DEPLOY-RIENG.md</a>. Tóm tắt quy tắc:</p>
+<ul><li>Thay đổi chỉ nằm trong route và vùng của một remote, contract và thư viện chung không đổi: remote đó deploy riêng.
+</li><li>Thay đổi chạm vào thứ shell sở hữu (contract major, thư viện chung, bảng route): shell đi trước, và cổng chặn thứ tự ngược lại.
+</li></ul>
+<h3 id="77-hai-lớp-phòng-thủ-khi-manifest-bị-sửa-tay">7.7 Hai lớp phòng thủ khi manifest bị sửa tay</h3>
+<p><code>npm run mf -- edit-manifest &lt;remote&gt; &lt;version&gt;</code> mô phỏng việc sửa tay (đề F4–F6): ghi thẳng manifest, không qua cổng, nhưng vẫn để lại dòng <code>manual-edit</code> trong deploy-log. Loader vẫn tự chặn:</p>
+<ul><li><code>INCOMPATIBLE</code> trước <code>import()</code> (F4, 0 request);
+</li><li><code>LOAD_FAILED</code> khi bản ds thứ hai ném lỗi (F5);
+</li><li>rollback về bản trước lần sửa tay vẫn được (unit test 13).
+</li></ul>
+<h3 id="78-triển-khai-thật-lab-ánh-xạ-sang-hạ-tầng-thế-nào">7.8 Triển khai thật: lab ánh xạ sang hạ tầng thế nào</h3>
+<div class="table"><table><thead><tr><th>Trong lab</th><th>Triển khai thật</th></tr></thead><tbody><tr><td><code>.state/artifacts/</code> + <code>/artifacts/*</code></td><td>Object storage (S3/GCS) sau CDN, cache <code>immutable</code>; mỗi đội chỉ có quyền ghi vào thư mục của mình</td></tr><tr><td><code>.state/manifest.json</code> + <code>/manifest.json</code></td><td>Một tệp JSON trên CDN với <code>no-cache</code> (hoặc TTL vài giây); ghi bằng điều kiện ETag/generation của object storage thay cho tệp khóa</td></tr><tr><td><code>tools/mf.js release</code> / <code>deploy</code> / <code>rollback</code></td><td>Job CI của từng đội, kích hoạt khi đội đó merge; cổng là một bước bắt buộc của job; exit 2/3 làm job thất bại</td></tr><tr><td><code>tools/mf.js deploy shell</code></td><td>Job CI của đội platform, chạy cổng S1–S4 với manifest đang phục vụ</td></tr><tr><td><code>deploy-log.jsonl</code></td><td>Log có cấu trúc của CI, kèm người kích hoạt</td></tr><tr><td><code>/__log/client</code></td><td>Endpoint thu lỗi chuyển tiếp sang hệ thống log/giám sát</td></tr><tr><td>Cookie <code>sid</code></td><td>Thêm <code>Secure</code>, phiên lưu ở kho dùng chung</td></tr><tr><td><code>/__faults</code>, <code>/__reset</code></td><td>Không triển khai (chỉ tồn tại trong lab, đã chặn ngoài loopback)</td></tr></tbody></table></div>
+<h2 id="8-kiểm-thử-và-bằng-chứng">8. Kiểm thử và bằng chứng</h2>
+<ul><li><code>npm test</code> — 23 unit test, không cần trình duyệt: cổng trên từng version, sửa meta trong store, no-op, rollback (kể cả sau sửa tay, và khi shell đã bỏ major), chuỗi shell expand → contract, S3, artifact bất biến, khóa (có và không có), phạm vi CSS, semver.
+</li><li><code>npm run cases</code> — 11 ca e2e trên máy chủ thực hành riêng (cổng 4321, <code>.lab-state/</code>) với Edge/Chrome headless; trước mỗi ca <code>POST /__reset</code>.
+</li><li><code>npm run evidence</code> — chạy cả hai, ghi <code>evidence/test-output.txt</code>, <code>evidence/cases-output.txt</code> và <code>evidence/&lt;ca&gt;/</code>.
+</li></ul>
+<p>Mỗi <code>evidence/&lt;ca&gt;/</code> gồm:</p>
+<ul><li><code>result.md</code>: bảng phép kiểm;
+</li><li><code>commands.txt</code>: lệnh, output, mã thoát;
+</li><li><code>console.txt</code>;
+</li><li>các tệp đề gọi tên: <code>deploy-log.jsonl</code>, <code>manifest-before.json</code>/<code>manifest-after*.json</code>, <code>request-log*.json</code>, <code>client-log.json</code>, <code>root-innerHTML.html</code>, <code>computed-style.json</code>, <code>handler-calls.json</code>, <code>back-forward.json</code>, <code>tabs.json</code>, <code>timeline.json</code>, <code>lifecycle.json</code>;
+</li><li>ảnh chụp (chỉ để minh họa, không thay assertion).
+</li></ul>
+<p>Kết luận của coding agent đều được đối chiếu với các lần chạy này. Mọi chỗ agent &quot;nói là đúng&quot; mà test trượt đều được sửa bằng mã, không sửa test cho qua (xem §9).</p>
+<p>Ảnh minh họa từ lần chạy lab (kết luận vẫn dựa trên assertion):</p>
+<div class="table"><table><thead><tr><th>F2: giây 3, fallback <code>TIMEOUT</code> trong vùng catalog</th><th>F3: phần tử gốc catalog chỉ còn fallback <code>MOUNT_ERROR</code></th></tr></thead><tbody><tr><td><img alt="F2 timeout" src="evidence/F2/timeout.png" loading="lazy"></td><td><img alt="F3 mount error" src="evidence/F3/mount-error.png" loading="lazy"></td></tr><tr><td><strong>F6 · 1.6.0</strong>: CSS toàn cục làm nút giỏ của shell to và đỏ</td><td><strong>F6 · 1.6.1</strong>: CSS trong <code>[data-remote]</code>, nút giỏ của shell giữ nguyên</td></tr><tr><td><img alt="F6 1.6.0" src="evidence/F6/1.6.0-products.png" loading="lazy"></td><td><img alt="F6 1.6.1" src="evidence/F6/1.6.1-products.png" loading="lazy"></td></tr></tbody></table></div>
+<h2 id="9-lỗi-đã-gặp-và-cách-sửa">9. Lỗi đã gặp và cách sửa</h2>
+<div class="table"><table><thead><tr><th>#</th><th>Lỗi</th><th>Phát hiện bằng</th><th>Sửa</th></tr></thead><tbody><tr><td>9.1</td><td><strong>G1 không bảo vệ chính <code>remote-meta.json</code></strong>: sửa <code>contractMajor</code> của cart 2.0.0 trong store từ 2 thành 1 thì deploy qua cả G1, G2</td><td>Tự rà soát, tái hiện bằng lệnh</td><td>G1 so thêm digest cả thư mục với lúc publish (phủ cả tệp meta). Unit test 6</td></tr><tr><td>9.2</td><td><strong>Rollback hỏng sau khi sửa manifest tay</strong>: <code>E_NO_PREVIOUS</code></td><td>Tái hiện bằng lệnh</td><td>Rollback tính cả dòng <code>manual-edit</code>, vẫn bỏ qua dòng rollback để không nhảy qua lại. Unit test 13</td></tr><tr><td>9.3</td><td><strong>Deploy lại đúng version</strong> vẫn tăng revision và ghi thêm dòng <code>ok</code>, làm nhiễu &quot;deploy log có hai dòng thành công&quot; (F8)</td><td>Tái hiện bằng lệnh</td><td>Thành <code>noop</code>: không ghi manifest. Unit test 10</td></tr><tr><td>9.4</td><td><strong>Mất cập nhật khi hai deploy chạy song song</strong> (đọc rồi ghi không khóa)</td><td>Unit test 18 (chèn 400 ms giữa đọc và ghi)</td><td>Khóa tệp <code>wx</code> quanh mọi lệnh đổi manifest. Unit test 19</td></tr><tr><td>9.5</td><td><strong>Đăng xuất vẫn lộ dữ liệu của u1</strong>: toast &quot;Đã thêm T-06 vào giỏ&quot; còn trên trang</td><td>Ca F7 trượt</td><td>Shell dọn thông báo tạm khi đổi người dùng</td></tr><tr><td>9.6</td><td>Thêm <code>?retry=</code> vào URL khi thử lại là không cần</td><td>Đo trong trình duyệt (F1)</td><td>Bỏ; giữ URL sạch để cache có tác dụng</td></tr><tr><td>9.7</td><td>Edge trên Windows tự khởi chạy lại thành tiến trình khác, <code>puppeteer.launch</code> báo trình duyệt chết</td><td>Lab không chạy được</td><td>Lab tự spawn Edge với <code>--remote-debugging-port=0</code>, đọc <code>DevToolsActivePort</code>, rồi <code>connect</code></td></tr><tr><td>9.8</td><td>Tab bị tab khác cùng hồ sơ che không nhận sự kiện chuột trong Edge headless (F1 treo)</td><td>Lab treo</td><td><code>bringToFront()</code> trước mỗi lần bấm</td></tr></tbody></table></div>
+<h2 id="10-giới-hạn-và-hướng-phát-triển">10. Giới hạn và hướng phát triển</h2>
+<ul><li><strong>Không có starter của thầy.</strong> Các bản &quot;starter&quot; được dựng lại từ mã nguồn bằng cờ build. Nếu có starter, chuyển loader, cổng và test sang; tên mã đã khớp đề.
+</li><li><strong>Không có SSR</strong>: lần vẽ đầu chậm hơn ghép ở server.
+</li><li><strong>CSS cô lập bằng phạm vi + cổng</strong>, không phải cô lập cứng như Shadow DOM.
+</li><li><strong>Không kiểm toàn vẹn lúc chạy (SRI)</strong>: <code>import()</code> động không nhận <code>integrity</code>; manifest có ghi sha256 của entry, cổng G1 kiểm lúc deploy. Hướng phát triển: chèn <code>integrity</code> vào import map cho các entry đang deploy.
+</li><li><strong>Khóa manifest chỉ đúng trên một máy</strong>; ghi manifest xong mới ghi log, nên nếu tiến trình chết đúng giữa hai bước thì mất một dòng log (manifest vẫn đúng).
+</li><li><strong>API của ba đội chạy chung một tiến trình</strong>; thực tế mỗi đội một service.
+</li><li><strong>Remote không dùng framework</strong>; với React/Vue cần chia sẻ thêm <code>ui-runtime</code> theo đúng quy tắc của <code>@shop/ds</code>.
+</li></ul>
+<h2 id="11-trả-lời-câu-hỏi-kết-thúc">11. Trả lời câu hỏi kết thúc</h2>
+<ol><li><strong>Cart đổi tên một thông tin shell cấp — deploy riêng được không?</strong> Không: đổi tên là tăng major. Thứ tự đúng:
+<ul><li>shell hỗ trợ cả major cũ và mới, deploy trước;
+</li><li>deploy cart;
+</li><li>khi không remote nào dùng major cũ và không cần rollback về đó, shell bỏ major cũ.
+ E1 chạy đúng chuỗi này, và cổng chặn mọi thứ tự sai.
+</li></ul>
+</li><li><strong>Cart 404 khi người dùng đang ở /products — người dùng thấy gì?</strong> Ở /products không có gì thay đổi, vì cart chỉ được tải khi vào /cart. Vào /cart thì thấy fallback <code>LOAD_FAILED</code> trong vùng cart; header, badge và catalog vẫn dùng được. Shell bắt lỗi tải, thay vùng remote bằng fallback và gửi <code>/__log/client</code> (tương tự F1 với catalog).
+</li><li><strong>Catalog về ở giây 10, sau khi shell đã báo lỗi ở giây 3?</strong> Bỏ, không gắn, ghi <code>LATE_IGNORED</code>. Trình duyệt không hủy được lần tải; gắn vào sẽ thay trang người dùng đang xem (F2).
+</li><li><strong>Vì sao &quot;giỏ hàng đã đổi&quot; không kèm danh sách?</strong> Dữ liệu giỏ thuộc Cart API. Phần chưa gắn sẽ bỏ lỡ thông báo; nếu thông báo mang dữ liệu, phần đó giữ dữ liệu cũ. Chỉ báo &quot;đã đổi&quot; thì bên nhận hỏi lại API, nên bỏ lỡ chỉ làm chậm cập nhật.
+</li><li><strong>Sau rollback, tab mở từ trước chạy bản nào?</strong> Bản đã tải, cho tới khi tải lại. Bằng chứng (F8):
+<ul><li>tab B vẫn hiện &quot;catalog 1.7.0&quot; sau rollback;
+</li><li>máy chủ không nhận request mới tới catalog;
+</li><li>hash shell không đổi.
+</li></ul>
+</li><li><strong>Hai đội phát hành cùng ngày trong một repo — có nên tách?</strong> Không. Dùng modular monolith với quy tắc import, CODEOWNERS, kiểm tra kiến trúc trong CI (§4.1).
+</li><li><strong>Vì sao không iframe?</strong> Mã nội bộ không cần mức cô lập đó, trong khi vẫn phải trả chi phí đồng bộ URL, kích thước khung, focus, thông điệp, và mỗi khung tải một bản design system (§4.2).
+</li><li><strong>Shell chỉ hỗ trợ major 2 trong khi catalog còn dùng major 1 — kiểm tra nào phải chặn?</strong> Cổng khi deploy <strong>shell</strong>: shell mới phải hỗ trợ major của mọi remote trong manifest. Cổng khi deploy remote chỉ chạy khi remote đổi, nên không thấy thay đổi phía shell; không chặn thì catalog lỗi <code>INCOMPATIBLE</code> ngay trên trình duyệt người dùng. Nhóm hiện thực bằng cổng <strong>S2</strong> (<code>lib/gate.js:118</code>), và E1 cho thấy S2 chặn shell 2.6.0 hai lần trước khi cho qua.
+</li></ol>
+<h2 id="12-kết-luận">12. Kết luận</h2>
+<p>ShopLite tách thành shell + hai remote, ghép lúc chạy bằng ES module, import map và manifest. Mỗi đội deploy và rollback bằng một dòng manifest, qua cổng; shell cũng vậy. Loader giữ lỗi trong vùng của remote và bỏ kết quả về muộn. Cả 9 ca của đề và 2 ca mở rộng đạt với 65 phép kiểm. Đánh đổi lớn nhất là phải tự duy trì contract, cổng và loader — đúng chi phí mà phần 1 của bài đã nêu khi quyết định tách.</p>
+<h2 id="phụ-lục-môi-trường-và-phiên-bản">Phụ lục: môi trường và phiên bản</h2>
+<div class="table"><table><thead><tr><th>Thành phần</th><th>Phiên bản</th></tr></thead><tbody><tr><td>Node.js</td><td>22.16.0 (<code>engines: &gt;=22</code>)</td></tr><tr><td>Hệ điều hành chạy evidence</td><td>Windows 11 (<code>Windows_NT 10.0.26300</code>)</td></tr><tr><td>Trình duyệt chạy lab</td><td>Microsoft Edge 158 (headless)</td></tr><tr><td><code>puppeteer-core</code> (chỉ để chạy lab)</td><td>25.19.0</td></tr><tr><td>Thư viện lúc chạy</td><td>không có (<code>dependencies</code> rỗng)</td></tr><tr><td>Shell</td><td>2.3.0 (starter), 2.5.0, 2.6.0 (nhóm)</td></tr><tr><td>Remote</td><td>catalog 1.4.0, 1.5.0, 1.6.0, 1.7.0 (starter), 1.6.1, 2.0.0 (nhóm), 1.4.0-r5, 1.4.0-r7 (test); cart 1.3.0, 1.4.0, 1.5.0, 2.0.0 (starter), 1.4.1, 1.5.1 (nhóm)</td></tr><tr><td><code>@shop/ds</code></td><td>3.2.0</td></tr></tbody></table></div>
+</main>
+</div>
+</body>
+</html>

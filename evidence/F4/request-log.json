@@ -1,0 +1,146 @@
+[
+  {
+    "id": 97,
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "startMs": 385,
+    "endMs": 389,
+    "fault": null
+  },
+  {
+    "id": 98,
+    "method": "GET",
+    "path": "/shared/ds/3.2.0/ds.css",
+    "status": 200,
+    "startMs": 407,
+    "endMs": 408,
+    "fault": null
+  },
+  {
+    "id": 99,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/shell.css",
+    "status": 200,
+    "startMs": 411,
+    "endMs": 413,
+    "fault": null
+  },
+  {
+    "id": 100,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/shell.js",
+    "status": 200,
+    "startMs": 411,
+    "endMs": 413,
+    "fault": null
+  },
+  {
+    "id": 101,
+    "method": "GET",
+    "path": "/shared/ds/3.2.0/ds.js",
+    "status": 200,
+    "startMs": 429,
+    "endMs": 431,
+    "fault": null
+  },
+  {
+    "id": 102,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/auth.js",
+    "status": 200,
+    "startMs": 432,
+    "endMs": 434,
+    "fault": null
+  },
+  {
+    "id": 103,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/bus.js",
+    "status": 200,
+    "startMs": 432,
+    "endMs": 434,
+    "fault": null
+  },
+  {
+    "id": 104,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/devpanel.js",
+    "status": 200,
+    "startMs": 433,
+    "endMs": 435,
+    "fault": null
+  },
+  {
+    "id": 105,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/loader.js",
+    "status": 200,
+    "startMs": 433,
+    "endMs": 435,
+    "fault": null
+  },
+  {
+    "id": 106,
+    "method": "GET",
+    "path": "/artifacts/shell/2.3.0/semver.js",
+    "status": 200,
+    "startMs": 439,
+    "endMs": 440,
+    "fault": null
+  },
+  {
+    "id": 107,
+    "method": "GET",
+    "path": "/manifest.json",
+    "status": 200,
+    "startMs": 457,
+    "endMs": 459,
+    "fault": null
+  },
+  {
+    "id": 108,
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 204,
+    "startMs": 457,
+    "endMs": 458,
+    "fault": null
+  },
+  {
+    "id": 109,
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 204,
+    "startMs": 469,
+    "endMs": 469,
+    "fault": null
+  },
+  {
+    "id": 110,
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200,
+    "startMs": 520,
+    "endMs": 521,
+    "fault": null
+  },
+  {
+    "id": 111,
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200,
+    "startMs": 529,
+    "endMs": 529,
+    "fault": null
+  },
+  {
+    "id": 112,
+    "method": "GET",
+    "path": "/favicon.ico",
+    "status": 204,
+    "startMs": 643,
+    "endMs": 643,
+    "fault": null
+  }
+]

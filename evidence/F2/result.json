@@ -1,0 +1,68 @@
+{
+  "id": "F2",
+  "title": "catalog trễ 10 giây, sang /cart ở giây 4",
+  "pass": true,
+  "durationMs": 10795,
+  "ranAt": "2026-11-26T15:35:25.276Z",
+  "environment": {
+    "node": "v22.16.0",
+    "os": "Windows_NT 10.0.26300",
+    "browser": "Edg/158.0.4370.45"
+  },
+  "checks": [
+    {
+      "what": "Giây 3: TIMEOUT",
+      "expected": "fallback TIMEOUT ở ~3000 ms",
+      "observed": "catalog@1.4.0: fallback / TIMEOUT ở 3008 ms (đo từ test: 3058 ms)",
+      "ok": true
+    },
+    {
+      "what": "Giây 4: cart hiển thị",
+      "expected": "cart 1.3.0 đang chạy ngay sau khi bấm",
+      "observed": "cart@1.3.0: mounted lúc 4066 ms",
+      "ok": true
+    },
+    {
+      "what": "Sau giây 10: không có nội dung catalog, cart vẫn hiển thị",
+      "expected": "0 [data-remote=\"catalog\"], 0 .ct-root, cart vẫn đang chạy",
+      "observed": "lúc 10094 ms: [data-remote=catalog]=0, .ct-root=0, cart: có, cart@1.3.0: mounted",
+      "ok": true
+    },
+    {
+      "what": "Có bản ghi LATE_IGNORED",
+      "expected": "LATE_IGNORED cho catalog, route cũ /products, route hiện tại /cart",
+      "observed": "LATE_IGNORED catalog@1.4.0 lượt L3, route /products → đang ở /cart, nhận lúc 10650 ms",
+      "ok": true
+    },
+    {
+      "what": "Request log có response lúc 10 giây",
+      "expected": "response của entry catalog kết thúc sau ≥ 10000 ms",
+      "observed": "bắt đầu 636 ms, xong 10644 ms (10008 ms), delay 10000 ms",
+      "ok": true
+    }
+  ],
+  "steps": [
+    {
+      "kind": "note",
+      "text": "POST /__reset → manifest H0 rev 1 (shell 2.3.0 bản 7173a6334692)"
+    },
+    {
+      "kind": "note",
+      "text": "POST /__faults {\"remote\":\"catalog\",\"delayMs\":10000}"
+    }
+  ],
+  "data": {},
+  "screenshots": [
+    "timeout.png",
+    "after-10s.png"
+  ],
+  "files": [
+    "timeline.json",
+    "request-log.json",
+    "client-log.json",
+    "dom-after-10s.html",
+    "commands.txt",
+    "console.txt"
+  ],
+  "error": null
+}

@@ -1,0 +1,19 @@
+/* catalog 1.6.0: khối khuyến mãi "Tuần lễ trà" muốn tông đỏ — nhưng viết CSS toàn cục.
+   .btn trùng tên class với nút giỏ hàng của shell; :root đổi màu chủ đạo của CẢ trang. */
+:root {
+  --ds-color-primary: #c00;
+}
+.btn {
+  font-size: 2rem;
+  background: #c00;
+}
+.ct-promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fdecec;
+}
