@@ -88,6 +88,6 @@ và ghi vào REPORT §9.9.
 | `npm run mf -- verify` | mọi artifact trong store còn nguyên |
 | `npm start` (`PORT=4410`) | `/__health` báo shell 2.5.0; `/products` 200 `no-cache`, nạp `/artifacts/shell/2.5.0/`; artifact cart 2.0.0 `immutable` |
 | `npm run fault -- catalog 404`, `-- reset` | entry catalog trả 404; reset về manifest H0 |
-| `npm run cases` | 11/11 ca đạt (lượt chạy ở lần 1, trên cùng mã nguồn; lần 2 chỉ đổi `package.json`) |
+| `npm run cases` | 11/11 ca đạt, 65/65 phép kiểm (lần 1 cũng 11/11) |
 
 Commit cuối chỉ khác commit `5043435` ở hai tệp: mục này của SUBMISSION.md và CHECKSUMS.sha256.
