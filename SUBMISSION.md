@@ -90,4 +90,14 @@ và ghi vào REPORT §9.9.
 | `npm run fault -- catalog 404`, `-- reset` | entry catalog trả 404; reset về manifest H0 |
 | `npm run cases` | 11/11 ca đạt, 65/65 phép kiểm (lần 1 cũng 11/11) |
 
-Commit cuối chỉ khác commit `5043435` ở hai tệp: mục này của SUBMISSION.md và CHECKSUMS.sha256.
+**Lần 3** (commit `21ca2e9`), sau khi REPORT §4 được bổ sung dòng "đánh đổi" và "bằng chứng" cho cả 23
+lựa chọn (chỉ đổi REPORT.md, REPORT.html), giải nén lại từ đầu:
+- `npm run checksums -- --check`: 150 tệp khớp;
+- `npm ci`, `npm run setup`: exit 0;
+- `npm test`: 23/23;
+- `npm run cases`: 11/11 ca;
+- `npm start`, luồng H0 bằng tay (lần chạy trước trên cùng mã): đăng nhập u1, thêm T-01, sang /cart, Back
+  giữ `/products?category=tea&page=2`, badge 1, console không lỗi;
+- REPORT.html mở từ bản giải nén: mục lục 46 mục đều trỏ đúng, 4 ảnh tải được.
+
+Commit cuối chỉ khác commit `21ca2e9` ở hai tệp: mục này của SUBMISSION.md và CHECKSUMS.sha256.
