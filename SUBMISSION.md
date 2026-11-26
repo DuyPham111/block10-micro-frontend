@@ -63,3 +63,31 @@ npm run cases
 
 Bước 5 cần Edge hoặc Chrome đã cài. Không có trình duyệt thì bước 1–4 vẫn chạy được, vì `npm test`
 không cần trình duyệt và không cần thư viện nào ngoài Node.
+
+## 4. Kết quả kiểm gói (26/11/2026)
+
+Giải nén ZIP vào một thư mục trống ngoài repo, chạy các bước ở §3 cùng các lệnh trong README. Môi trường:
+Windows 11, Node 22.16.0, npm 11.7.0, Edge 158.
+
+**Lần 1** (commit `f201436`) tìm ra một lỗi: `npm run setup` gọi `mf.js reset`, lệnh không tồn tại (mã
+thoát 1). Trên máy nhóm lỗi này không lộ ra, vì `.state/` đã có sẵn và lab tự dựng state riêng. Đã sửa
+và ghi vào REPORT §9.9.
+
+**Lần 2** (commit `5043435`, sau khi sửa), trên bản giải nén mới:
+
+| Bước | Kết quả |
+|---|---|
+| `npm run checksums -- --check` | 150 tệp khớp |
+| `npm ci` | exit 0, 0 lỗ hổng |
+| `npm test` | 23/23 pass |
+| `npm run setup` (chạy hai lần) | exit 0; manifest H0 rev 1: shell 2.3.0, catalog 1.4.0, cart 1.3.0 |
+| `npm run mf -- release` / `deploy` / `rollback catalog 1.6.1` | exit 0; rev 2 rồi rev 3 |
+| `npm run mf -- deploy cart 2.0.0` trước shell | exit 2, G2 từ chối, manifest giữ rev 3 |
+| `release` + `deploy shell 2.5.0`, rồi `deploy cart 2.0.0` | exit 0; S2–S4 qua; rev 5 |
+| `npm run mf -- gate catalog 1.6.0` | exit 2, G6 chỉ ra dòng 55 `:root`, 58 `.btn`, 62 `.ct-promo` |
+| `npm run mf -- verify` | mọi artifact trong store còn nguyên |
+| `npm start` (`PORT=4410`) | `/__health` báo shell 2.5.0; `/products` 200 `no-cache`, nạp `/artifacts/shell/2.5.0/`; artifact cart 2.0.0 `immutable` |
+| `npm run fault -- catalog 404`, `-- reset` | entry catalog trả 404; reset về manifest H0 |
+| `npm run cases` | 11/11 ca đạt (lượt chạy ở lần 1, trên cùng mã nguồn; lần 2 chỉ đổi `package.json`) |
+
+Commit cuối chỉ khác commit `5043435` ở hai tệp: mục này của SUBMISSION.md và CHECKSUMS.sha256.
